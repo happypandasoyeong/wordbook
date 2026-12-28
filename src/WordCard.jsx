@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Check, Trash2, Volume2 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, Square, Trash2, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import PracticeDialog from './PracticeDialog.jsx'
 import { splitExample } from './questions.js'
@@ -7,17 +7,25 @@ import { canSpeak, speak } from './speech.js'
 
 // 블록(컴포넌트): 단어 한 줄
 // 스티커(props): item 단어 하나(단어, 뜻, 예문...), isKnown 외웠는지, isReversed 뜻을 보고 영어를 맞히는 중인지
+//               isNew 방금 추가했는지, isLeaving 지워지는 중인지
 //               onToggleKnown, onDelete, onSaveRecording 은 App 에 알리는 함수
-function WordCard({ item, isKnown, isReversed, onToggleKnown, onDelete, onSaveRecording }) {
+function WordCard({ item, isKnown, isReversed, isNew, isLeaving, onToggleKnown, onDelete, onSaveRecording }) {
   // 스위치(useState): 답이 보이면 true, 숨으면 false. 처음에는 숨김
   const [isOpen, setIsOpen] = useState(false)
+
+  // 새 카드가 화면 밖에 생기면 보이는 곳까지 따라간다
+  const card = useRef(null)
+  useEffect(() => {
+    if (isNew) card.current.scrollIntoView({ block: 'nearest' })
+  }, [isNew])
 
   // translate="no": 브라우저 자동 번역이 영어 단어를 바꿔 버리지 않게 한다
   const english = <span lang="en" translate="no">{item.word}</span>
   const example = splitExample(item)
 
   return (
-    <li className="word-card" data-open={isOpen} data-known={isKnown}>
+    // inert: 지워지는 동안에는 눌리지 않는다
+    <li ref={card} className="word-card" data-open={isOpen} data-known={isKnown} data-new={isNew} data-leaving={isLeaving} inert={isLeaving}>
       <div className="word-row">
         <button type="button" className="flip" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
           {/* 왼쪽: 문제. 외운 단어에는 형광펜을 칠한다 */}
@@ -29,6 +37,16 @@ function WordCard({ item, isKnown, isReversed, onToggleKnown, onDelete, onSaveRe
         </button>
         {/* 답을 덮는 필름 */}
         <span className="film" />
+        {isKnown && <span className="known-check"><Check aria-hidden="true" /></span>}
+        {/* 늘 보이는 단추: 외웠어요, 지우기 */}
+        <div className="card-actions">
+          <Button variant="outline" className="chip known-button" aria-label={`${item.word} 외웠어요`} aria-pressed={isKnown} onClick={onToggleKnown}>
+            {isKnown ? <Check aria-hidden="true" /> : <Square aria-hidden="true" />} 외웠어요
+          </Button>
+          <Button variant="outline" className="chip delete-button" aria-label={`${item.word} 지우기`} onClick={onDelete}>
+            <Trash2 aria-hidden="true" /> <span>지우기</span>
+          </Button>
+        </div>
       </div>
 
       {/* 답을 열었을 때만 나오는 예문과 버튼들 */}
@@ -48,14 +66,6 @@ function WordCard({ item, isKnown, isReversed, onToggleKnown, onDelete, onSaveRe
               </Button>
             )}
             <PracticeDialog item={item} onSave={onSaveRecording} />
-            <Button variant="outline" className="chip known-button" aria-label={`${item.word} 외웠어요`} aria-pressed={isKnown} onClick={onToggleKnown}>
-              <Check aria-hidden="true" /> 외웠어요
-            </Button>
-            {onDelete && (
-              <Button variant="outline" className="chip" aria-label={`${item.word} 삭제`} onClick={onDelete}>
-                <Trash2 aria-hidden="true" /> 삭제
-              </Button>
-            )}
           </div>
         </div>
       )}

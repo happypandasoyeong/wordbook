@@ -10,8 +10,9 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { findProblem } from './newWord.js'
 
-// 블록(컴포넌트): 단어 추가 창
+// 블록(컴포넌트): 예문까지 적는 단어 추가 창
 // 스티커(props): words 는 지금 단어 목록, onAdd 는 새 단어를 App 에 전달하는 함수
 function AddWordDialog({ words, onAdd }) {
   // 스위치(useState): 창이 열렸는지, 그리고 안내할 문제가 있는지
@@ -31,14 +32,10 @@ function AddWordDialog({ words, onAdd }) {
     const example = form.get('example').trim()
     const translation = form.get('translation').trim()
 
-    if (!word || !meaning) {
-      setError('영어와 뜻을 모두 적어 주세요.')
-      event.currentTarget.elements[word ? 'meaning' : 'word'].focus() // 비어 있는 칸으로 옮겨 준다
-      return
-    }
-    if (words.some((item) => item.word.toLowerCase() === word.toLowerCase())) {
-      setError(`${word}: 이미 단어장에 있어요.`)
-      event.currentTarget.elements.word.focus()
+    const problem = findProblem(words, word, meaning)
+    if (problem) {
+      setError(problem.text)
+      event.currentTarget.elements[problem.field].focus() // 고쳐야 할 칸으로 옮겨 준다
       return
     }
 
@@ -49,7 +46,7 @@ function AddWordDialog({ words, onAdd }) {
   return (
     <Dialog open={isOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="h-11 px-4 text-base">단어 추가</Button>
+        <Button type="button" variant="outline" className="chip">예문도 적기</Button>
       </DialogTrigger>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain p-6">
         <DialogHeader>

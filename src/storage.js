@@ -1,10 +1,9 @@
-// 저장 상자 1 (localStorage): 글자로 된 기록을 이 브라우저에 넣고 꺼낸다.
-const BOX_NAME = 'wordbook'
-
-export function loadSaved() {
+// 예전 저장 상자: 전에는 모든 기록을 'wordbook' 상자 하나에 넣었다.
+// 새 상자(useLocalStorage.js)가 비어 있을 때 한 번 꺼내 옮기고, 원래 것은 그대로 남겨 둔다.
+export function loadOld() {
   let saved = null
   try {
-    saved = JSON.parse(localStorage.getItem(BOX_NAME))
+    saved = JSON.parse(localStorage.getItem('wordbook'))
   } catch {
     // 저장을 못 쓰는 브라우저라면 빈 상자로 시작한다
   }
@@ -17,15 +16,7 @@ export function loadSaved() {
   }
 }
 
-export function save(data) {
-  try {
-    localStorage.setItem(BOX_NAME, JSON.stringify(data))
-  } catch {
-    // 저장을 못 쓰는 브라우저에서도 단어장은 계속 쓸 수 있게 그냥 넘어간다
-  }
-}
-
-// 저장 상자 2 (IndexedDB): 녹음 파일처럼 큰 것을 넣는 상자. 이 컴퓨터 밖으로 나가지 않는다.
+// 녹음 상자 (IndexedDB): 녹음 파일처럼 큰 것을 넣는 상자. 이 컴퓨터 밖으로 나가지 않는다.
 function openBox() {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('wordbook-recordings', 1)

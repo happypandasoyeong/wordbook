@@ -103,7 +103,7 @@ function TestView({ words, known, wrong, firstScope, onFinish, onReview }) {
         </div>
         {pool.length > 0 ? (
           <>
-            <p>이 가운데 {Math.min(pool.length, QUESTION_COUNT)}문제가 나와요. 보기는 5개이고, 틀린 단어는 ‘정리’에 모아 둬요.</p>
+            <p>이 가운데 {Math.min(pool.length, QUESTION_COUNT)}문제가 나와요. 보기는 {Math.min(words.length, 5)}개이고, 틀린 단어는 ‘정리’에 모아 둬요.</p>
             <Button className="h-12 px-6 text-lg" onClick={start}>시험 시작</Button>
           </>
         ) : (

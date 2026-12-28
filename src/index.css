@@ -508,6 +508,21 @@ button {
   gap: 12px;
 }
 
+/* 단어, 뜻, 추가: 한 줄에 놓고 좁으면 줄을 바꾼다 */
+.add-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  gap: 12px;
+}
+
+.add-form p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -570,6 +585,32 @@ select:focus-visible {
   --split: 50%; /* 문제와 답을 나누는 자리 */
   background: var(--paper);
   box-shadow: inset 0 -1px var(--line); /* 공책 줄 */
+  scroll-margin: 150px 0;
+}
+
+/* 새 카드는 1초 동안 펼쳐지고, 지운 카드는 1초 동안 접힌다 */
+.word-card[data-new='true'] {
+  transform-origin: top;
+  animation: card-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.word-card[data-leaving='true'] {
+  transform-origin: top;
+  animation: card-out 1s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-90deg);
+  }
+}
+
+@keyframes card-out {
+  to {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-90deg);
+  }
 }
 
 /* 옆 칸이 열려 키가 커지면, 닫힌 칸의 필름도 같은 키로 늘어난다 */
@@ -579,18 +620,25 @@ select:focus-visible {
 }
 
 /* 필름이 줄 밖으로 나가면 잘려서 안 보이게 한다 */
+/* 윗줄은 문제와 답, 아랫줄 왼쪽은 단추 */
 .word-row {
   position: relative;
+  display: grid;
+  grid-template-columns: var(--split) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-content: center;
+  min-height: 132px;
   overflow: hidden;
 }
 
 /* 누르는 곳: 왼쪽은 문제, 오른쪽은 답 */
 .flip {
   display: grid;
+  grid-row: 1;
+  grid-column: 1 / -1;
   grid-template-columns: var(--split) minmax(0, 1fr);
   align-items: center;
   width: 100%;
-  min-height: 84px;
   padding: 0;
   border: 0;
   background: none;
@@ -600,9 +648,59 @@ select:focus-visible {
   cursor: pointer;
 }
 
+/* 누르는 자리를 줄 전체로 넓힌다. 단추는 그 위에 있다 */
+.flip::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
 .flip:focus-visible {
+  outline: none;
+}
+
+.flip:focus-visible::after {
   outline: 4px solid var(--ink);
   outline-offset: -4px;
+}
+
+.card-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  grid-row: 2;
+  grid-column: 1;
+  gap: 8px;
+  padding: 0 8px 14px 40px;
+}
+
+/* 외운 카드: 글자와 필름이 흐려지고 오른쪽 위에 체크가 붙는다 */
+.word-card[data-known='true'] :is(.marker, .answer) {
+  opacity: 0.55;
+}
+
+.word-card[data-known='true'] .film {
+  background: color-mix(in srgb, var(--film) 45%, var(--paper));
+}
+
+.known-check {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--meaning);
+  color: var(--paper);
+  pointer-events: none;
+}
+
+.known-check svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
 }
 
 /* 필름 위에서도 초점 테두리가 끊기지 않게 한다 */
@@ -622,11 +720,11 @@ select:focus-visible {
 }
 
 .question {
-  padding: 12px 16px 12px 40px;
+  padding: 14px 16px 8px 40px;
 }
 
 .answer {
-  padding: 12px 32px 12px 28px;
+  padding: 14px 56px 8px 28px;
   color: var(--meaning);
   font-size: 26px;
 }
@@ -923,17 +1021,51 @@ section.sheet {
     --split: 55%;
   }
 
-  .flip {
-    min-height: 76px;
+  .word-row {
+    min-height: 120px;
+  }
+
+  .card-actions {
+    gap: 4px;
+    padding: 0 4px 12px 20px;
+  }
+
+  /* 좁은 화면에서는 지우기를 그림만 보여 준다 */
+  .delete-button {
+    width: 44px;
+    padding: 0;
+  }
+
+  .delete-button span {
+    display: none;
+  }
+
+  .known-check {
+    right: 16px;
+    width: 24px;
+    height: 24px;
+  }
+
+  .known-check svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .add-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .add-form > .chips {
+    grid-column: 1 / -1;
   }
 
   .question {
-    padding: 12px 8px 12px 20px;
+    padding: 12px 8px 8px 20px;
     font-size: clamp(20px, 6.2vw, 24px);
   }
 
   .answer {
-    padding: 12px 18px 12px 14px;
+    padding: 12px 18px 8px 14px;
     font-size: 20px;
   }
 
@@ -958,6 +1090,8 @@ section.sheet {
 /* 움직임 줄이기를 켠 사람에게는 효과를 끈다 */
 @media (prefers-reduced-motion: reduce) {
   .film,
+  .word-card[data-new='true'],
+  .word-card[data-leaving='true'],
   .cat-eye,
   .cat-actor,
   .paw-actor,

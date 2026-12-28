@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 // 블록(컴포넌트): 외우기 화면의 검색창과 버튼들. 값은 모두 App 이 스티커(props)로 넘겨준다
-function StudyTools({ query, onQuery, topics, topic, onTopic, isReversed, onReverse, onShuffle, onClearKnown, addButton }) {
+function StudyTools({ query, onQuery, topics, topic, onTopic, isReversed, onReverse, onShuffle, onClearKnown, addForm }) {
   return (
     <>
       <div className="tools">
@@ -17,8 +17,8 @@ function StudyTools({ query, onQuery, topics, topic, onTopic, isReversed, onReve
           value={query}
           onChange={(event) => onQuery(event.target.value)}
         />
-        {addButton}
       </div>
+      {addForm}
       <div className="controls">
         <div className="chips" role="group" aria-label="주제 고르기">
           {topics.map((name) => (
