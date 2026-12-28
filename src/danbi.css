@@ -124,7 +124,7 @@
 .danbi-next { padding: 12px; background: var(--forest); color: white; border-radius: 12px; font-weight: 700; }
 .danbi-quiz button:enabled { cursor: pointer; }
 
-@container (max-width: 280px), (max-height: 130px) {
+@container (max-width: 280px) or (max-height: 130px) {
   .home-danbi .danbi-prompt { width: 50%; padding: .55em .35em; }
   .danbi-prompt strong { font-size: 1em; }
 }
@@ -140,10 +140,18 @@
 }
 
 @media (min-width: 510px) and (max-height: 500px) {
-  .danbi-quiz { max-width: 760px; grid-template-columns: 1fr 1fr; align-items: center; }
-  .danbi-quiz [lang='en'] { grid-area: 2 / 1; }
-  .danbi-options { grid-area: 1 / 2 / 3; }
-  .danbi-quiz [role='status'] { grid-area: 3 / 1; }
+  .danbi-quiz {
+    width: 96%;
+    max-width: 760px;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 7px 14px;
+    padding: 12px;
+  }
+  .danbi-quiz [lang='en'] { grid-area: 2 / 1; line-height: 1.35; padding: 9px; }
+  .danbi-quiz [role='status'] { grid-area: 3 / 1; line-height: 1.4; }
+  .danbi-options { grid-area: 1 / 2 / 3; grid-template-columns: 1fr; gap: 4px; margin-top: 22px; }
+  .danbi-options button { padding: 6px 10px; }
   .danbi-next { grid-area: 3 / 2; }
 }
 
