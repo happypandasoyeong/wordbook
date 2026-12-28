@@ -1,153 +1,107 @@
-// 블록(컴포넌트): 머리 큰 아기 고양이. 자세(pose)에 따라 팔, 눈, 입, 소품을 바꿔 그린다
-// 자세마다 무엇을 그릴지 적어 둔 표
-// move 는 몸 전체의 움직임, wave 는 오른팔 흔들기, nod 는 고개 갸웃거리기 (움직임은 index.css 에 있다)
+import CatHead from './CatHead.jsx'
+
+// 블록(컴포넌트): 화면에 나오는 큰 고양이. 자세(pose)에 따라 앞발, 표정, 소품을 바꿔 그린다
+// arm 은 들어 올린 앞발(빈손 또는 커피), sign 은 들고 있는 카드의 글
+// move 는 몸 전체의 움직임, nod 는 고개 갸웃거리기 (움직임은 index.css 에 있다)
 const POSES = {
-  인사: { eyes: '초롱', mouth: '미소', arms: ['내림', '발바닥'], move: 'big-sway', wave: true },
-  만세: { eyes: '웃음', mouth: '활짝', arms: ['번쩍', '번쩍'], move: 'big-jump' },
-  만점: { eyes: '웃음', mouth: '활짝', arms: ['번쩍', '번쩍'], stars: true, move: 'big-jump' },
-  응원: { eyes: '초롱', mouth: '활짝', arms: ['내림', '번쩍'], headband: true, move: 'big-sway', wave: true },
-  쫑긋: { eyes: '초롱', mouth: '오', arms: ['내림', '번쩍'], sound: true, tilt: 8, nod: true },
-  벌러덩: { eyes: '웃음', mouth: '미소', arms: ['번쩍', '번쩍'], lying: true, move: 'big-roll' },
+  인사: { eyes: '뜸', mouth: '미소', arm: '빈손' },
+  건배: { eyes: '감음', mouth: '미소', arm: '커피', move: 'big-lift' },
+  만점: { eyes: '감음', mouth: '미소', arm: '커피', move: 'big-lift', sparks: true },
+  응원: { eyes: '뜸', mouth: '미소', sign: '한 번 더', move: 'big-lift' },
+  쫑긋: { eyes: '뜸', mouth: '다뭄', nod: true, sound: true },
 }
 
-// 오른쪽 부품은 왼쪽 부품을 거울처럼 뒤집어 그린다
-const MIRROR = 'translate(320 0) scale(-1 1)'
-
-function Arm({ kind }) {
-  if (kind === '번쩍') {
-    return (
-      <>
-        <path className="big-fur" d="M112 226 C66 212 32 172 24 112 C20 88 52 80 60 104 C68 142 90 170 122 186 Z" />
-        <path d="M34 98 L36 110 M46 94 L48 107" />
-      </>
-    )
-  }
-  if (kind === '발바닥') {
-    // 발바닥은 머리보다 앞에 보여야 해서 아래 Paw 에서 따로 그린다
-    return (
-      <>
-        <path className="big-fur" d="M112 228 C76 222 48 200 34 168 L62 146 C74 168 94 182 122 188 Z" />
-      </>
-    )
-  }
-  return <path className="big-fur" d="M116 200 C98 210 88 232 96 250 C104 262 122 256 124 242 Z" />
-}
-
-// 앞으로 쑥 내민 큰 발바닥. 젤리도 보인다
-function Paw() {
+// 들어 올린 앞발. 어깨를 축으로 흔들린다
+function RaisedArm({ kind }) {
   return (
-    <g>
-      <path className="big-fur" d="M6 122 C-6 96 4 72 22 74 C26 56 48 54 54 70 C70 62 86 78 80 96 C94 104 92 130 78 142 C60 160 18 154 6 122 Z" />
-      <g className="big-accent">
-        <path d="M26 126 C28 110 60 106 64 122 C68 138 58 144 46 142 C34 144 24 138 26 126 Z" />
-        <ellipse cx="17" cy="100" rx="7" ry="9" />
-        <ellipse cx="37" cy="86" rx="7" ry="9" />
-        <ellipse cx="61" cy="92" rx="7" ry="9" />
-      </g>
+    <g className="big-wave">
+      <path className="cat-limb" d="M196 182 C226 176 246 148 250 112" />
+      {kind === '커피' ? (
+        <>
+          <path className="cat-gold" d="M230 56 L272 56 L268 100 C266 108 236 108 234 100 Z" />
+          <path className="cat-handle" d="M272 66 C290 64 290 88 270 88" />
+          <path className="cat-steam" d="M243 46 C238 36 248 30 243 20 M258 46 C253 36 263 30 258 20" />
+          <ellipse className="cat-light" cx="250" cy="106" rx="18" ry="13" />
+        </>
+      ) : (
+        <>
+          <ellipse className="cat-light" cx="251" cy="100" rx="19" ry="21" />
+          <path className="cat-shade" d="M243 107 C244 100 258 100 259 107 C260 114 242 114 243 107 Z M239 94 A3.5 4.5 0 1 0 246 94 A3.5 4.5 0 1 0 239 94 M247.500 89 A3.5 4.5 0 1 0 254.500 89 A3.5 4.5 0 1 0 247.500 89 M256 94 A3.5 4.5 0 1 0 263 94 A3.5 4.5 0 1 0 256 94" />
+        </>
+      )}
     </g>
   )
 }
 
-function Eye({ kind }) {
-  if (kind === '웃음') return <path className="big-thick" d="M100 128 C106 108 130 108 136 128" />
+// 하이파이브: 고양이 없이 큰 발바닥만
+function BigPaw() {
   return (
-    <>
-      <ellipse className="big-ink" cx="118" cy="122" rx="14" ry="18" />
-      <circle className="big-shine" cx="123" cy="114" r="6" />
-      <circle className="big-shine" cx="113" cy="131" r="3" />
-    </>
+    <svg className="big-cat big-paw" viewBox="-37 24 160 160" aria-hidden="true">
+      <circle className="big-back" cx="43" cy="104" r="68" />
+      <circle className="big-slap" cx="43" cy="104" r="76" />
+      <path className="cat-fur" d="M4 118 C4 96 20 84 43 84 C66 84 82 96 82 118 C82 142 66 154 43 154 C20 154 4 142 4 118 Z" />
+      <ellipse className="cat-fur" cx="9" cy="92" rx="14" ry="18" transform="rotate(-18 9 92)" />
+      <ellipse className="cat-fur" cx="31" cy="74" rx="14" ry="19" transform="rotate(-6 31 74)" />
+      <ellipse className="cat-fur" cx="55" cy="74" rx="14" ry="19" transform="rotate(6 55 74)" />
+      <ellipse className="cat-fur" cx="77" cy="92" rx="14" ry="18" transform="rotate(18 77 92)" />
+      <path className="cat-pad" d="M43 102 C54 102 65 116 64 127 C63 138 52 136 43 136 C34 136 23 138 22 127 C21 116 32 102 43 102 Z" />
+      <ellipse className="cat-pad" cx="9" cy="91" rx="6.5" ry="9" transform="rotate(-18 9 91)" />
+      <ellipse className="cat-pad" cx="31" cy="73" rx="6.5" ry="9.500" transform="rotate(-6 31 73)" />
+      <ellipse className="cat-pad" cx="55" cy="73" rx="6.5" ry="9.500" transform="rotate(6 55 73)" />
+      <ellipse className="cat-pad" cx="77" cy="91" rx="6.5" ry="9" transform="rotate(18 77 91)" />
+    </svg>
   )
 }
 
-function Mouth({ kind }) {
-  if (kind === '활짝') {
-    return (
-      <>
-        <path className="big-ink" d="M138 150 C146 157 174 157 182 150 C182 174 172 184 160 184 C148 184 138 174 138 150 Z" />
-        <path className="big-accent" d="M149 175 C153 166 167 166 171 175 C166 182 154 182 149 175 Z" />
-      </>
-    )
-  }
-  if (kind === '오') return <ellipse className="big-ink" cx="160" cy="162" rx="7" ry="9" />
-  return <path d="M160 147 L160 151 C156 162 143 162 139 153 M160 151 C164 162 177 162 181 153" />
-}
-
-// 하이파이브: 고양이 없이 큰 발바닥만. 둘레의 짧은 선은 '찰싹' 소리
-function BigPaw() {
+// 휴식: 식빵처럼 웅크리고 눈을 감은 고양이
+function RestingCat() {
   return (
-    <svg className="big-cat big-paw" viewBox="-30 24 146 160" aria-hidden="true">
-      <Paw />
-      <path className="big-slap" d="M43 46 L43 30 M84 56 L94 42 M104 84 L114 78 M2 56 L-8 42 M-14 88 L-26 82 M98 146 L108 156 M-10 146 L-20 156 M43 168 L43 180" />
+    <svg className="big-cat" viewBox="0 0 320 300" aria-hidden="true">
+      <circle className="big-back" cx="160" cy="160" r="140" />
+      <path className="cat-fur big-breathe" d="M62 290 C52 226 112 186 186 190 C254 194 286 238 274 290 Z" />
+      <g transform="translate(-44 142)"><CatHead eyes="감음" mouth="미소" /></g>
+      <path className="cat-tail" d="M266 268 C262 286 226 284 176 283" />
     </svg>
   )
 }
 
 function BigCat({ pose }) {
   if (pose === '하이파이브') return <BigPaw />
+  if (pose === '휴식') return <RestingCat />
 
-  const { eyes, mouth, arms, stars, headband, sound, tilt = 0, lying, move, wave, nod } = POSES[pose]
-
-  const waveClass = wave ? 'big-wave' : undefined
+  const { eyes, mouth, arm, sign, move, nod, sparks, sound } = POSES[pose]
 
   return (
     <svg className="big-cat" viewBox="0 0 320 300" aria-hidden="true">
       <circle className="big-back" cx="160" cy="160" r="140" />
-
       <g className={move}>
-        <g transform={lying ? 'translate(10 34) scale(0.92) rotate(-82 160 150)' : undefined}>
-          {/* 꼬리, 발, 몸통 */}
-          <path className="big-tail" d="M206 268 C262 284 290 236 266 208" />
-          <path className="big-tail-fur" d="M206 268 C262 284 290 236 266 208" />
-          <path className="big-fur" d="M120 176 C102 206 96 244 102 286 L218 286 C224 244 218 206 200 176 Z" />
-          <ellipse className="big-accent" cx="160" cy="244" rx="32" ry="34" />
-          <path className="big-fur" d="M100 288 C98 270 150 268 154 286 C156 298 102 300 100 288 Z M166 286 C170 268 222 270 220 288 C218 300 164 298 166 286 Z" />
+        {/* 꼬리와 몸통 */}
+        <path className="cat-tail" d="M206 276 C264 282 286 238 262 204" />
+        <path className="cat-fur" d="M160 118 C126 122 110 164 104 212 C99 252 102 282 122 290 L198 290 C218 282 221 252 216 212 C210 164 194 122 160 118 Z" />
+        <path className="cat-light" d="M160 134 C142 138 137 158 141 178 C146 194 154 202 160 206 C166 202 174 194 179 178 C183 158 178 138 160 134 Z" />
+        <path className="cat-crease" d="M160 222 L160 284" />
+        <path className="cat-light" d="M124 290 C122 276 156 275 157 290 Z M163 290 C164 275 198 276 196 290 Z" />
 
-          {/* 팔 */}
-          <Arm kind={arms[0]} />
-          <g transform={MIRROR}>
-            <g className={waveClass}><Arm kind={arms[1]} /></g>
+        {/* 목줄 */}
+        <path className="cat-collar" d="M130 134 C146 144 174 144 190 134" />
+        <circle className="cat-gold" cx="160" cy="149" r="7" />
+
+        <g className={nod ? 'big-nod' : undefined}><CatHead eyes={eyes} mouth={mouth} /></g>
+        {arm && <RaisedArm kind={arm} />}
+
+        {/* 두 발로 든 카드 */}
+        {sign && (
+          <g>
+            <rect className="cat-paper" x="84" y="186" width="152" height="66" rx="4" />
+            <text className="big-text" x="160" y="229" textAnchor="middle">{sign}</text>
+            <ellipse className="cat-light" cx="88" cy="222" rx="13" ry="17" />
+            <ellipse className="cat-light" cx="232" cy="222" rx="13" ry="17" />
           </g>
-
-          {/* 머리 */}
-          <g className={nod ? 'big-nod' : undefined} transform={`rotate(${tilt} 160 180)`}>
-            <path
-              className="big-fur"
-              d="M68 128 C62 96 64 58 72 20 C93 31 110 44 122 57 C146 51 174 51 198 57 C210 44 227 31 248 20 C256 58 258 96 252 128 C246 172 206 194 160 194 C114 194 74 172 68 128 Z"
-            />
-            <path className="big-accent" d="M82 42 C93 50 102 57 109 65 C98 70 89 78 82 90 Z M238 42 C227 50 218 57 211 65 C222 70 231 78 238 90 Z" />
-            {headband ? (
-              <g>
-                <path className="big-accent" d="M253 76 L292 58 L284 80 L300 96 L253 94 Z" />
-                <path className="big-accent" d="M65 98 C112 78 208 78 255 98 L255 74 C208 54 112 54 65 74 Z" />
-                <text className="big-text" x="160" y="82" textAnchor="middle">합격</text>
-              </g>
-            ) : (
-              <path d="M147 60 L149 78 M160 58 L160 82 M173 60 L171 78" />
-            )}
-            <Eye kind={eyes} />
-            <g transform={MIRROR}><Eye kind={eyes} /></g>
-            <ellipse className="big-cheek" cx="92" cy="152" rx="14" ry="8" />
-            <ellipse className="big-cheek" cx="228" cy="152" rx="14" ry="8" />
-            <path className="big-ink" d="M152 139 C157 136 163 136 168 139 C167 144 163 147 160 147 C157 147 153 144 152 139 Z" />
-            <Mouth kind={mouth} />
-            <path d="M80 142 C66 138 54 137 42 138 M81 154 C68 156 56 160 46 166 M240 142 C254 138 266 137 278 138 M239 154 C252 156 264 160 274 166" />
-          </g>
-
-          {arms[1] === '발바닥' && (
-            <g transform={MIRROR}>
-              <g className={waveClass}>
-                <g transform="translate(-16 0)"><Paw /></g>
-              </g>
-            </g>
-          )}
-        </g>
+        )}
       </g>
 
-      {/* 소품: 별, 소리 */}
-      {stars && (
-        <path className="big-accent" d="M160 -14 L166 1 L182 2 L170 12 L174 28 L160 19 L146 28 L150 12 L138 2 L154 1 Z M14 40 L19 52 L32 53 L22 61 L25 74 L14 67 L3 74 L6 61 L-4 53 L9 52 Z M306 40 L311 52 L324 53 L314 61 L317 74 L306 67 L295 74 L298 61 L288 53 L301 52 Z" />
-      )}
-      {sound && <path className="big-thick" d="M306 40 C316 52 318 68 312 82 M322 26 C338 46 342 74 332 96" />}
+      {sparks && <path className="cat-spark" d="M60 40 L60 64 M48 52 L72 52 M34 104 L34 120 M26 112 L42 112 M100 6 L100 22 M92 14 L108 14" />}
+      {sound && <path className="cat-spark" d="M232 40 C242 50 244 64 239 76 M250 28 C266 46 270 70 260 90" />}
     </svg>
   )
 }

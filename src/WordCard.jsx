@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, Square, Trash2, Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import PracticeDialog from './PracticeDialog.jsx'
+import SimilarWords from './SimilarWords.jsx'
 import { splitExample } from './questions.js'
 import { canSpeak, speak } from './speech.js'
 
@@ -52,6 +53,7 @@ function WordCard({ item, isKnown, isReversed, isNew, isLeaving, onToggleKnown, 
       {/* 답을 열었을 때만 나오는 예문과 버튼들 */}
       {isOpen && (
         <div className="detail">
+          <SimilarWords item={item} />
           {example && (
             <p className="example" lang="en" translate="no">
               {example.before}<b>{example.word}</b>{example.after}

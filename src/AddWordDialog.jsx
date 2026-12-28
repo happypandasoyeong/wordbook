@@ -52,7 +52,7 @@ function AddWordDialog({ words, onAdd }) {
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold">단어 추가</DialogTitle>
           <DialogDescription className="text-base">
-            추가한 단어는 맨 위에 놓이고, 이 브라우저에 저장돼요.
+            추가한 단어는 ‘내 단어’에 놓이고, 이 브라우저에 저장돼요.
           </DialogDescription>
         </DialogHeader>
         <form className="grid gap-4" onSubmit={handleSubmit}>

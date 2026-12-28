@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/hahmlet'
+import '@fontsource-variable/hahmlet' // 제목과 영어 단어
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css' // 나머지 글씨
 import './index.css'
 import App from './App.jsx'
 

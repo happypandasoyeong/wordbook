@@ -17,6 +17,32 @@ export function speak(text) {
   speechSynthesis.speak(voice)
 }
 
+// 글 하나를 끝까지 읽고 나면 알려 준다(Promise). lang 은 'en-US' 또는 'ko-KR'
+export function say(text, lang) {
+  return new Promise((resolve) => {
+    const voice = new SpeechSynthesisUtterance(text)
+    // 끝났다는 신호를 안 보내는 브라우저도 있어서, 너무 오래 걸리면 끝난 것으로 친다
+    const timer = setTimeout(finish, 3000 + text.length * 250)
+    function finish() {
+      clearTimeout(timer)
+      voice.onend = null
+      voice.onerror = null
+      resolve()
+    }
+    voice.lang = lang
+    voice.rate = lang === 'en-US' ? 0.85 : 1
+    voice.onend = finish
+    voice.onerror = finish
+    speechSynthesis.speak(voice)
+  })
+}
+
+// 한국어 목소리가 있는지. 목소리 목록을 아직 못 받았으면 있다고 본다
+export function hasKoreanVoice() {
+  const voices = speechSynthesis.getVoices()
+  return voices.length === 0 || voices.some((voice) => voice.lang.startsWith('ko'))
+}
+
 export function stopSpeaking() {
   if (canSpeak) speechSynthesis.cancel()
 }

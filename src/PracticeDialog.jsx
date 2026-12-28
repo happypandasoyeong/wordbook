@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import BigCat from './BigCat.jsx'
+import { AudioLines } from 'lucide-react'
 import { listMics, loadMicId, saveMicId } from './mic.js'
 import RecordingPlayer from './RecordingPlayer.jsx'
 import SelfGrade from './SelfGrade.jsx'
@@ -153,7 +153,7 @@ function PracticePanel({ item, onSave }) {
 
       {/* 상태가 바뀌면 화면 읽어 주는 프로그램도 알려 준다 */}
       <div role="status" className="grid gap-2 text-base">
-        {step === '녹음' && <div className="cat-inline cat-listening"><BigCat pose="쫑긋" /></div>}
+        {step === '녹음' && <AudioLines className="mx-auto size-12" aria-label="녹음 중" />}
         {step === '녹음' && <p>녹음하고 있어요. 다 말했으면 ‘녹음 끝내기’를 누르세요. (최대 15초)</p>}
         {step === '녹음' && (
           <div className="track" aria-hidden="true"><div ref={levelBar} className="level" /></div>
@@ -225,7 +225,7 @@ function PracticeDialog({ item, onSave }) {
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="outline" className="chip" aria-label={`${item.word} 발음 연습`}>
-          <Mic aria-hidden="true" /> 발음 연습
+          <Mic aria-hidden="true" /> <span>발음 연습</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain p-6 sm:max-w-lg">

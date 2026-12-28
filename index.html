@@ -2,15 +2,22 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/book.svg" />
+    <link rel="apple-touch-icon" href="/book-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="description" content="예문으로 외우고, 녹음해서 발음을 연습하고, 시험까지 보는 수능 영어 단어장" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#a9c4b8" />
-    <title>수능 단어장</title>
+    <meta name="description" content="하루 25개씩 예문으로 외우고, 매일, 매주, 단계마다 시험을 보는 지텔프 영어 단어장" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#08685c" />
+    <title>지텔프 단어장</title>
   </head>
   <body>
+    <!-- G의 파란 부분만 민트색으로 바꾸고 연필과 운동화의 노란색을 살린다. -->
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <filter id="mint-g" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" values="0 0 .034 0 0   0 0 .668 0 0   0 0 .557 0 0   -1.9 0 1.9 0 0" result="mint" />
+        <feComposite in="mint" in2="SourceGraphic" operator="atop" />
+      </filter>
+    </svg>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

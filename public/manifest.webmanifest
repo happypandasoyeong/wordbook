@@ -1,26 +1,26 @@
 {
-  "name": "수능 단어장",
-  "short_name": "수능 단어장",
-  "description": "예문으로 외우고, 녹음해서 발음을 연습하고, 시험까지 보는 수능 영어 단어장",
+  "name": "지텔프 단어장",
+  "short_name": "지텔프 단어장",
+  "description": "하루 25개씩 예문으로 외우고, 매일, 매주, 단계마다 시험을 보는 지텔프 영어 단어장",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#e4ebe7",
-  "theme_color": "#a9c4b8",
+  "background_color": "#f6faf7",
+  "theme_color": "#08685c",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "book-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "book-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "book-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

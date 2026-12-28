@@ -1,84 +1,61 @@
-import { Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { Volume2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import RecordingPlayer from './RecordingPlayer.jsx'
-import SelfGrade from './SelfGrade.jsx'
+import AnswerButtons from './AnswerButtons.jsx'
+import BigCard from './BigCard.jsx'
+import { Danbi } from './Danbi.jsx'
+import { canSpeak, speak } from './speech.js'
 
-const dateFormat = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short' })
+// 블록(컴포넌트): 오늘의 복습. 복습 날이 된 단어를 한 장씩 보여 준다
+// 스티커(props): words 오늘 복습할 단어들, reviews 복습 기록, onAnswer 는 고른 답을 App 에 알리는 함수
+//               onHome, onStudy 는 다 끝낸 뒤의 단추를 눌렀을 때 알리는 함수
+function ReviewView({ words, reviews, onAnswer, onHome, onStudy }) {
+  // 들어올 때의 단어들로 줄을 세운다. 답하면 맨 앞이 빠지고, '몰라요'면 맨 뒤로 간다
+  const [queue, setQueue] = useState(words)
+  const [isOpen, setIsOpen] = useState(false)
+  const [turn, setTurn] = useState(0) // 답한 횟수. 한 장만 남아도 카드가 새로 나오게 한다
+  const [total] = useState(words.length)
+  const item = queue[0]
 
-// 블록(컴포넌트): 정리 화면. 틀린 단어, 시험 기록, 발음 녹음을 모아 보여 준다
-function ReviewView({ words, wrong, tests, recordings, onForgetWrong, onRetest, onSaveRecording, onDeleteRecording }) {
-  // 많이 틀린 단어부터
-  const wrongWords = words.filter((item) => wrong[item.word]).sort((a, b) => wrong[b.word] - wrong[a.word])
+  function answer(id) {
+    onAnswer(item, id)
+    setQueue(id === 'again' ? [...queue.slice(1), item] : queue.slice(1))
+    setIsOpen(false)
+    setTurn(turn + 1)
+  }
+
+  if (!item) {
+    return (
+      <div className="today">
+        <div className="today-cat"><Danbi pose={total > 0 ? 'cheer' : 'listen'} /></div>
+        <h2 role="status">{total > 0 ? '오늘의 복습 끝!' : '오늘은 복습이 없어요'}</h2>
+        <p className="today-count">{total > 0 ? `${total}개를 다시 봤어요. 잊을 때쯤 또 알려 줄게요.` : '단어를 외우면 내일부터 복습이 나와요.'}</p>
+        <div className="today-actions">
+          <Button className="today-main" onClick={onStudy}>오늘 단어 외우기</Button>
+          <Button variant="outline" className="chip" onClick={onHome}>홈으로</Button>
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <div className="sheet">
-      <section>
-        <h2>틀린 단어</h2>
-        {wrongWords.length === 0 ? (
-          <p>틀린 단어가 없어요. 시험을 보면 틀린 단어가 여기에 모여요.</p>
-        ) : (
-          <>
-            <Button className="h-11 px-4 text-base" onClick={onRetest}>틀린 단어로 시험 보기</Button>
-            <ul className="records">
-              {wrongWords.map((item) => (
-                <li key={item.word}>
-                  <div>
-                    <p><b className="record-word" lang="en" translate="no">{item.word}</b> {item.meaning}</p>
-                    {item.example && <p lang="en" translate="no">{item.example}</p>}
-                    <p>{wrong[item.word]}번 틀림</p>
-                  </div>
-                  <Button variant="outline" className="chip" aria-label={`${item.word} 목록에서 빼기`} onClick={() => onForgetWrong(item.word)}>
-                    목록에서 빼기
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          </>
+    <section className="focus" aria-label="오늘의 복습">
+      <div className="focus-bar review-title">
+        <h2>오늘의 복습</h2>
+        {canSpeak && (
+          <Button variant="outline" className="chip" aria-label={`${item.word} 발음 듣기`} onClick={() => speak(item.word)}>
+            <Volume2 aria-hidden="true" /> 듣기
+          </Button>
         )}
-      </section>
-
-      <section>
-        <h2>시험 기록</h2>
-        {tests.length === 0 ? (
-          <p>아직 본 시험이 없어요.</p>
-        ) : (
-          <ul className="records">
-            {tests.map((test) => (
-              <li key={test.date}>
-                <p>{dateFormat.format(test.date)}</p>
-                <p><b>{test.total}문제 가운데 {test.right}개 맞음</b></p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <section>
-        <h2>발음 녹음</h2>
-        {recordings.length === 0 ? (
-          <p>아직 녹음이 없어요. ‘외우기’에서 단어를 열고 ‘발음 연습’을 눌러 보세요.</p>
-        ) : (
-          <ul className="records">
-            {recordings.map((recording) => (
-              <li key={recording.id}>
-                <div className="grid min-w-0 flex-1 gap-3">
-                  <p><b className="record-word" lang="en" translate="no">{recording.text}</b></p>
-                  <p>
-                    {dateFormat.format(recording.date)}, 자동 채점{' '}
-                    {recording.score === null ? '없음' : <b>{recording.score}점</b>}
-                  </p>
-                  <RecordingPlayer blob={recording.blob} label={recording.text} />
-                  <SelfGrade value={recording.selfGrade} onChange={(selfGrade) => onSaveRecording({ ...recording, selfGrade })} />
-                </div>
-                <Button variant="outline" className="chip" aria-label={`${recording.text} 녹음 삭제`} onClick={() => onDeleteRecording(recording)}>
-                  <Trash2 aria-hidden="true" /> 삭제
-                </Button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-    </div>
+      </div>
+      <BigCard key={turn} item={item} count={`${queue.length}개 남음`} isOpen={isOpen} onFlip={() => setIsOpen(!isOpen)} />
+      {/* 먼저 떠올려 보도록, 답을 본 뒤에 단추 세 개가 나온다 */}
+      {isOpen ? (
+        <AnswerButtons word={item.word} record={reviews[item.word]} onAnswer={answer} />
+      ) : (
+        <Button className="review-open" onClick={() => setIsOpen(true)}>답 보기</Button>
+      )}
+    </section>
   )
 }
 
