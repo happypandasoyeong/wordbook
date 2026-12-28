@@ -1,0 +1,975 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* 색 모음: 색을 바꾸고 싶으면 여기만 고치면 됩니다. */
+:root {
+  color-scheme: light;
+  --desk: #e4ebe7; /* 바탕: 옅은 회녹색 */
+  --paper: #fbfcfb; /* 종이 */
+  --line: #cdd8d2; /* 공책 줄 */
+  --ink: #1e2b36; /* 영어와 제목: 짙은 남회색 */
+  --film: #a9c4b8; /* 답을 덮는 필름: 차분한 회녹색 */
+  --film-line: #95b3a6; /* 필름 위로 비치는 공책 줄 */
+  --meaning: #1f5a49; /* 답: 짙은 녹색 */
+  --highlighter: #f3e38a; /* 외운 단어: 연노랑 형광펜 */
+  --wrong: #9a3b2c; /* 틀림과 오류 안내에만 쓰는 색 */
+
+  /* shadcn/ui 부품이 쓰는 색 이름. 위의 색을 그대로 이어 준다. */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--desk);
+  --secondary-foreground: var(--ink);
+  --muted: #eef3f0;
+  --muted-foreground: #4a5a5f;
+  --accent: var(--desk);
+  --accent-foreground: var(--ink);
+  --destructive: var(--wrong);
+  --border: var(--line);
+  --input: #64786f;
+  --ring: var(--ink);
+  --radius: 0.25rem;
+}
+
+/* 위의 색과 글꼴을 Tailwind 이름(bg-primary, text-foreground 등)으로 쓸 수 있게 한다 */
+@theme inline {
+  --font-sans: 'Hahmlet Variable', 'Batang', serif;
+  --font-heading: var(--font-sans);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: 'Hahmlet Variable', 'Batang', serif;
+  word-break: keep-all;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+button {
+  touch-action: manipulation; /* 휴대폰에서 두 번 눌러도 화면이 커지지 않게 */
+}
+
+/* 화면 맨 위의 필름. 아래 답 칸의 필름과 이어지도록 여백 없이 붙인다 */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  align-items: end;
+  gap: 20px 48px;
+  padding: 40px 40px 32px;
+  background: var(--film);
+  color: var(--ink);
+}
+
+/* 다 외우면 필름이 걷히고 형광펜 색으로 바뀐다 */
+.intro[data-done='true'] {
+  background: var(--highlighter);
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.title-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+/* 고양이 그림: 가는 펜 선 + 노란색 하나 */
+.cat-button {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cat-button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.cat {
+  display: block;
+  width: 160px;
+  height: auto;
+  margin-bottom: -6px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 뒤에 있는 선을 가리도록 바탕과 같은 색으로 채운다 */
+.cat-body {
+  fill: var(--film);
+}
+
+.intro[data-done='true'] .cat-body {
+  fill: var(--highlighter);
+}
+
+.cat-book {
+  fill: var(--highlighter);
+}
+
+.cat-nose,
+.cat-eye ellipse {
+  vector-effect: non-scaling-stroke; /* 눈을 감아도 선 굵기는 그대로 */
+  fill: var(--ink);
+}
+
+.cat-eye circle {
+  fill: var(--highlighter);
+  stroke: none;
+}
+
+/* 머리 큰 아기 고양이 */
+.big-cat {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.big-back {
+  fill: var(--film);
+  stroke: none;
+}
+
+.big-fur {
+  fill: var(--paper);
+}
+
+.big-accent {
+  fill: var(--highlighter);
+}
+
+.big-cheek {
+  fill: var(--highlighter);
+  stroke: none;
+}
+
+.big-ink {
+  fill: var(--ink);
+}
+
+.big-shine {
+  fill: var(--paper);
+  stroke: none;
+}
+
+.big-thick {
+  stroke-width: 6;
+}
+
+.big-tail {
+  stroke-width: 26;
+}
+
+.big-tail-fur {
+  stroke: var(--paper);
+  stroke-width: 19;
+}
+
+.big-text {
+  fill: var(--ink);
+  stroke: none;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+/* 고양이 무대: 화면 오른쪽 아래. 뒤에 있는 버튼은 그대로 눌린다 */
+.cat-stage {
+  position: fixed;
+  right: 40px;
+  bottom: 0;
+  z-index: 40;
+  width: min(340px, 56vw);
+  pointer-events: none;
+}
+
+/* 아래에서 0.3초 만에 튀어 올라, 머물다가, 0.3초 만에 내려간다 */
+.cat-actor {
+  animation: cat-pop 2.6s both;
+}
+
+.cat-says {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cat-stage .cat-says {
+  margin: 0 auto 44px;
+}
+
+@keyframes cat-pop {
+  0% {
+    transform: translateY(110%) rotate(-24deg);
+    animation-timing-function: ease-out;
+  }
+
+  8% {
+    transform: translateY(-14%) rotate(7deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  12%,
+  88% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: translateY(110%) rotate(16deg);
+  }
+}
+
+/* 하이파이브 무대: 화면 한가운데에 큰 발바닥만 */
+.cat-stage.paw-stage {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: auto;
+}
+
+.paw-actor {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  width: min(500px, 88vw, 70vh);
+  animation: paw-hit 1.5s both;
+}
+
+.paw-actor .cat-says {
+  margin: 8px 0 0;
+  font-size: 26px;
+}
+
+.big-paw {
+  stroke-width: 2;
+}
+
+.big-slap {
+  stroke-width: 3;
+}
+
+.paw-actor .big-slap {
+  animation: paw-slap 1.5s step-end both;
+}
+
+/* 멀리서 0.3초 만에 다가와 찰싹, 눌렸다가 돌아온 뒤 0.3초 만에 물러난다 */
+@keyframes paw-hit {
+  0% {
+    opacity: 0;
+    transform: translateY(45vh) scale(0.2) rotate(-30deg);
+    animation-timing-function: ease-in;
+  }
+
+  14% {
+    opacity: 1;
+    transform: scale(1.22);
+    animation-timing-function: ease-out;
+  }
+
+  20% {
+    transform: scale(1.1, 0.88);
+    animation-timing-function: ease-in-out;
+  }
+
+  28%,
+  80% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(45vh) scale(0.2) rotate(20deg);
+  }
+}
+
+/* '찰싹' 선은 발바닥이 닿는 순간에 나타난다 */
+@keyframes paw-slap {
+  0% {
+    opacity: 0;
+  }
+
+  14%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 고양이가 튀어나온 뒤의 움직임. 한 번에 0.3초씩 여섯 번 하고 멈춘다 */
+.big-sway,
+.big-jump,
+.big-roll,
+.big-wave,
+.big-nod {
+  transform-box: view-box;
+  transform-origin: 160px 290px;
+  animation: big-sway 0.3s ease-in-out 0.35s 6 alternate both;
+}
+
+.big-jump {
+  animation-name: big-jump;
+  animation-timing-function: ease-out;
+}
+
+.big-roll {
+  transform-origin: 160px 180px;
+  animation-name: big-roll;
+}
+
+.big-wave {
+  transform-origin: 116px 205px;
+  animation-name: big-wave;
+}
+
+.big-nod {
+  transform-origin: 160px 180px;
+  animation-name: big-nod;
+}
+
+@keyframes big-sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes big-jump {
+  from { transform: scale(1.06, 0.92); }
+  to { transform: translateY(-38px); }
+}
+
+@keyframes big-roll {
+  from { transform: rotate(-12deg); }
+  to { transform: rotate(12deg); }
+}
+
+@keyframes big-wave {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(10deg); }
+}
+
+@keyframes big-nod {
+  from { transform: rotate(10deg); }
+  to { transform: rotate(-8deg); }
+}
+
+/* 시험 결과와 녹음 창 안에 앉아 있는 고양이 */
+.cat-inline {
+  flex: none;
+  width: 220px;
+  padding: 12px 8px 0;
+}
+
+.cat-listening {
+  width: 180px;
+  margin: 0 auto;
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+}
+
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 24px;
+}
+
+/* 눈 깜빡임: 5초에 한 번, 0.3초 동안 */
+.cat-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cat-blink 5s ease-in-out infinite;
+}
+
+@keyframes cat-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  97% {
+    transform: scaleY(0.08);
+  }
+}
+
+.title p {
+  margin: 14px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* 외운 단어 막대: 외울수록 형광펜이 길어진다 */
+.progress p {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 20px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+
+.fill {
+  height: 100%;
+  background: var(--highlighter);
+  transform-origin: left;
+}
+
+/* 녹음할 때 소리 크기를 보여 주는 막대 */
+.level {
+  height: 100%;
+  background: var(--meaning);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* 다 외웠을 때는 바탕이 형광펜 색이라, 막대를 남색으로 채워 구별한다 */
+.intro[data-done='true'] .fill {
+  background: var(--ink);
+}
+
+.tools {
+  display: flex;
+  gap: 12px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  height: 44px;
+  padding: 0 16px;
+  border-color: var(--input);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.chip:hover {
+  background: var(--desk);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* 지금 선택된 칸이 잘 보이게 테두리를 두른다 */
+[data-slot='button']:focus-visible,
+[data-slot='input']:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.empty {
+  margin: 0;
+  padding: 40px;
+  font-size: 20px;
+}
+
+/* 펼친 책처럼 두 쪽으로 나눈다 */
+.pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 단어 한 칸: 위는 단어 줄, 열면 아래에 예문이 나온다 */
+.word-card {
+  --split: 50%; /* 문제와 답을 나누는 자리 */
+  background: var(--paper);
+  box-shadow: inset 0 -1px var(--line); /* 공책 줄 */
+}
+
+/* 옆 칸이 열려 키가 커지면, 닫힌 칸의 필름도 같은 키로 늘어난다 */
+.word-card[data-open='false'],
+.word-card[data-open='false'] .word-row {
+  display: grid;
+}
+
+/* 필름이 줄 밖으로 나가면 잘려서 안 보이게 한다 */
+.word-row {
+  position: relative;
+  overflow: hidden;
+}
+
+/* 누르는 곳: 왼쪽은 문제, 오른쪽은 답 */
+.flip {
+  display: grid;
+  grid-template-columns: var(--split) minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: 84px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.flip:focus-visible {
+  outline: 4px solid var(--ink);
+  outline-offset: -4px;
+}
+
+/* 필름 위에서도 초점 테두리가 끊기지 않게 한다 */
+.word-row:has(.flip:focus-visible) .film {
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+
+/* 아주 긴 단어는 칸 안에서 줄을 바꾼다 */
+.question,
+.answer {
+  min-width: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.question {
+  padding: 12px 16px 12px 40px;
+}
+
+.answer {
+  padding: 12px 32px 12px 28px;
+  color: var(--meaning);
+  font-size: 26px;
+}
+
+/* 형광펜: 외운 단어 뒤에 왼쪽부터 칠해진다 */
+.marker {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+.marker::before {
+  position: absolute;
+  inset: 38% -10px 2%;
+  z-index: -1;
+  background: var(--highlighter);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.word-card[data-known='true'] .marker::before {
+  transform: scaleX(1);
+}
+
+/* 답을 덮는 필름. 줄마다 이어져 한 장처럼 보인다 */
+.film {
+  position: absolute;
+  inset: 0 0 0 var(--split);
+  border-bottom: 1px solid var(--film-line);
+  background: var(--film);
+  forced-color-adjust: none;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.word-row:hover .film {
+  background: var(--film-line);
+}
+
+/* 답이 보일 때: 필름을 옆으로 밀고 끝만 조금 남긴다 */
+.word-card[data-open='true'] .film {
+  transform: translateX(calc(100% - 12px));
+}
+
+/* 예문과 버튼 */
+.detail {
+  display: grid;
+  gap: 8px;
+  padding: 4px 40px 24px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.detail p {
+  margin: 0;
+  max-width: 65ch;
+}
+
+.detail .chips {
+  margin-top: 8px;
+}
+
+.example {
+  font-size: 20px;
+}
+
+.example b {
+  color: var(--meaning);
+  font-weight: 800;
+}
+
+.translation {
+  color: var(--muted-foreground);
+}
+
+.known-button[aria-pressed='true'] {
+  background: var(--highlighter);
+  color: var(--ink);
+}
+
+/* 발음 연습 창 */
+.practice-text {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.practice-text[data-long='true'] {
+  font-size: 22px;
+}
+
+.score {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 시험과 정리 화면의 종이 */
+.sheet {
+  display: grid;
+  gap: 40px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 40px 72px;
+  background: var(--paper);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.sheet > *,
+.sheet section > * {
+  min-width: 0;
+}
+
+.sheet h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.sheet p {
+  margin: 0;
+}
+
+.sheet > section {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+}
+
+section.sheet {
+  justify-items: start;
+  gap: 20px;
+}
+
+/* 시험 문제 */
+.test-question {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.test-question legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.test-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.blank {
+  display: inline-block;
+  width: 5em;
+  border-bottom: 2px solid var(--ink);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--input);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.choice input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.choice:hover {
+  background: var(--desk);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--ink);
+  background: var(--desk);
+}
+
+.choice:has(input:disabled) {
+  cursor: default;
+}
+
+.choices .choice[data-right='true'] {
+  border: 2px solid var(--meaning);
+  background: var(--highlighter);
+}
+
+.choices .choice[data-wrong='true'] {
+  border: 2px solid var(--wrong);
+  background: var(--paper);
+  text-decoration: line-through;
+}
+
+.verdict {
+  color: var(--wrong);
+}
+
+.verdict[data-right='true'] {
+  color: var(--meaning);
+}
+
+/* 정리 목록 */
+.records {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.records li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.records li > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.record-word {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+
+/* 중간 화면: 한 쪽으로 */
+@media (max-width: 1200px) {
+  .pages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .intro {
+    gap: 16px;
+    padding: 28px 20px 24px;
+  }
+
+  .intro h1 {
+    font-size: clamp(36px, 12vw, 48px);
+  }
+
+  .title-row {
+    gap: 12px;
+  }
+
+  .cat {
+    width: 88px;
+  }
+
+  .title p {
+    margin-top: 10px;
+    font-size: 18px;
+  }
+
+  .chip {
+    padding: 0 12px;
+  }
+
+  .word-card {
+    --split: 55%;
+  }
+
+  .flip {
+    min-height: 76px;
+  }
+
+  .question {
+    padding: 12px 8px 12px 20px;
+    font-size: clamp(20px, 6.2vw, 24px);
+  }
+
+  .answer {
+    padding: 12px 18px 12px 14px;
+    font-size: 20px;
+  }
+
+  .detail {
+    padding: 4px 20px 20px;
+  }
+
+  .sheet {
+    padding: 32px 20px 56px;
+  }
+
+  .empty {
+    padding: 32px 20px;
+  }
+}
+
+/* 팝업 창은 효과 없이 바로 뜬다. 움직임은 필름, 형광펜, 막대 세 가지만 쓴다 */
+[data-slot^='dialog'] {
+  animation: none;
+}
+
+/* 움직임 줄이기를 켠 사람에게는 효과를 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  .film,
+  .cat-eye,
+  .cat-actor,
+  .paw-actor,
+  .paw-actor .big-slap,
+  .big-sway,
+  .big-jump,
+  .big-roll,
+  .big-wave,
+  .big-nod,
+  .marker::before,
+  [data-slot] {
+    transition: none;
+    animation: none;
+  }
+}
