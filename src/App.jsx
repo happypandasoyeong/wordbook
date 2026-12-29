@@ -26,7 +26,8 @@ import { shuffle } from './shuffle.js'
 import { loadRecordings, removeRecording, saveRecording } from './storage.js'
 import { useIsPhone } from './useIsPhone.js'
 import { useLocalStorage } from './useLocalStorage.js'
-import { words as firstWords } from './words.js'
+import { updateWordFile } from './wordFile.js'
+import firstWords from './words.json' // 모두에게 보이는 단어
 
 const ABOUT = '지텔프 주관사와 관계없는 개인 연습용 단어장이에요. 단어와 예문은 공식 목록이나 기출이 아니에요.'
 const MY_SHELF = '내 단어' // 직접 추가한 단어를 모아 보는 곳
@@ -75,9 +76,15 @@ function App() {
       .catch(() => {}) // 녹음 상자를 못 여는 브라우저라면 빈 목록으로 둔다
   }, [])
 
-  // 단어 목록 하나: 내 단어 + 지우지 않은 기본 단어. 카드와 시험은 모두 여기서 나온다
+  // 내 컴퓨터에서 쓸 때는 직접 추가한 단어를 words.json 에도 적는다. 이미 있는 단어는 다시 적지 않는다
+  useEffect(() => {
+    if (myWords.length > 0) updateWordFile({ add: myWords })
+  }, [myWords])
+
+  // 단어 목록 하나: 이 브라우저에서 추가한 단어 + words.json 에서 지우지 않은 단어. 카드와 시험은 모두 여기서 나온다
   const mine = myWords.map((item) => item.word.toLowerCase())
-  const words = [...myWords, ...firstWords.filter((item) => !deleted.includes(item.word) && !mine.includes(item.word))]
+  const words = [...myWords, ...firstWords.filter((item) => !deleted.includes(item.word) && !mine.includes(item.word.toLowerCase()))]
+  const extraWords = words.filter((item) => !item.day) // DAY 가 없는 단어. '내 단어' 에 모인다
   const knownCount = words.filter((item) => known.includes(item.word)).length
 
   // 그날 봐야 하는 시험과 거기에 나올 단어
@@ -93,11 +100,11 @@ function App() {
   const isOpen = (day) => hasWords(day) && (isFirstOfLevel(day) || isDone(day - 1))
 
   // 지금 볼 곳. 저장해 둔 곳이 없어졌으면 DAY 1 로 간다
-  const shelf = (savedShelf === MY_SHELF ? myWords.length > 0 : isOpen(savedShelf)) ? savedShelf : 1
+  const shelf = (savedShelf === MY_SHELF ? extraWords.length > 0 : isOpen(savedShelf)) ? savedShelf : 1
   const shelfWords = words.filter((item) => (shelf === MY_SHELF ? !item.day : item.day === shelf))
   const shelfName = shelf === MY_SHELF ? MY_SHELF : `DAY ${shelf}`
   // 시험은 지금 보는 DAY 로 본다. 내 단어를 보는 중이면 아직 안 끝낸 첫 DAY 로 본다
-  const openDays = [...new Set(firstWords.map((item) => item.day))].filter(isOpen)
+  const openDays = [...new Set(firstWords.filter((item) => item.day).map((item) => item.day))].filter(isOpen)
   const today = openDays.find((day) => !isDone(day)) ?? openDays.at(-1) // 오늘 공부할 DAY. 다 끝냈으면 마지막 DAY
   const studyDay = shelf === MY_SHELF ? today : shelf
 
@@ -121,7 +128,7 @@ function App() {
   const practices = [
     { id: 'wrong', name: '오답노트 복습', words: wrongWords, count: 20 },
     { id: 'unknown', name: '배운 DAY에서 못 외운 단어', words: words.filter((item) => openDays.includes(item.day) && !known.includes(item.word)), count: 20 },
-    { id: 'mine', name: '내 단어 시험', words: myWords, count: 20 },
+    { id: 'mine', name: '내 단어 시험', words: extraWords, count: 20 },
   ].filter((test) => test.words.length > 0)
 
   // 검색 중이면 모든 단어에서 찾고, 아니면 고른 DAY 의 단어만 보여 준다
@@ -188,7 +195,9 @@ function App() {
     setTimeout(() => {
       if (!isList) setNowWord((now) => (now === word || now === '' ? (neighbor?.word ?? '') : now))
       setMyWords((list) => list.filter((item) => item.word !== word))
-      if (firstWords.some((item) => item.word === word)) setDeleted((list) => [...list, word])
+      const first = firstWords.find((item) => item.word === word)
+      if (first) setDeleted((list) => [...list, word])
+      if (!first?.day) updateWordFile({ remove: [word] })
       setKnown((list) => list.filter((item) => item !== word))
       setWrong((list) => without(list, word))
       setReviews((list) => without(list, word))
@@ -301,7 +310,7 @@ function App() {
       shelf={shelf}
       onShelf={chooseShelf}
       myShelf={MY_SHELF}
-      myCount={myWords.length}
+      myCount={extraWords.length}
       hasWords={hasWords}
       isOpen={isOpen}
       isDone={isDone}
