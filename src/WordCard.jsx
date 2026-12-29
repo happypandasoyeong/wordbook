@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Square, Trash2, Volume2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
+import Card from '@mui/material/Card'
 import PracticeDialog from './PracticeDialog.jsx'
 import SimilarWords from './SimilarWords.jsx'
 import { splitExample } from './questions.js'
@@ -26,7 +27,7 @@ function WordCard({ item, isKnown, isReversed, isNew, isLeaving, onToggleKnown, 
 
   return (
     // inert: 지워지는 동안에는 눌리지 않는다
-    <li ref={card} className="word-card" data-open={isOpen} data-known={isKnown} data-new={isNew} data-leaving={isLeaving} inert={isLeaving}>
+    <Card component="li" ref={card} className="word-card" data-open={isOpen} data-known={isKnown} data-new={isNew} data-leaving={isLeaving} inert={isLeaving}>
       <div className="word-row">
         <button type="button" className="flip" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
           {/* 왼쪽: 문제. 외운 단어에는 형광펜을 칠한다 */}
@@ -41,10 +42,10 @@ function WordCard({ item, isKnown, isReversed, isNew, isLeaving, onToggleKnown, 
         {isKnown && <span className="known-check"><Check aria-hidden="true" /></span>}
         {/* 늘 보이는 단추: 외웠어요, 지우기 */}
         <div className="card-actions">
-          <Button variant="outline" className="chip known-button" aria-label={`${item.word} 외웠어요`} aria-pressed={isKnown} onClick={onToggleKnown}>
+          <Button variant="outlined" className="chip known-button" aria-label={`${item.word} 외웠어요`} aria-pressed={isKnown} onClick={onToggleKnown}>
             {isKnown ? <Check aria-hidden="true" /> : <Square aria-hidden="true" />} 외웠어요
           </Button>
-          <Button variant="outline" className="chip delete-button" aria-label={`${item.word} 지우기`} onClick={onDelete}>
+          <Button variant="outlined" className="chip delete-button" aria-label={`${item.word} 지우기`} onClick={onDelete}>
             <Trash2 aria-hidden="true" /> <span>지우기</span>
           </Button>
         </div>
@@ -63,7 +64,7 @@ function WordCard({ item, isKnown, isReversed, isNew, isLeaving, onToggleKnown, 
           {item.translation && <p className="translation">{item.translation}</p>}
           <div className="chips">
             {canSpeak && (
-              <Button variant="outline" className="chip" aria-label={`${item.word} 발음 듣기`} onClick={() => speak(item.word)}>
+              <Button variant="outlined" className="chip" aria-label={`${item.word} 발음 듣기`} onClick={() => speak(item.word)}>
                 <Volume2 aria-hidden="true" /> 듣기
               </Button>
             )}
@@ -71,7 +72,7 @@ function WordCard({ item, isKnown, isReversed, isNew, isLeaving, onToggleKnown, 
           </div>
         </div>
       )}
-    </li>
+    </Card>
   )
 }
 

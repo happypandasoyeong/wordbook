@@ -1,5 +1,6 @@
 import { Check } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
+import Card from '@mui/material/Card'
 import { Danbi } from './Danbi.jsx'
 import { DAY_END } from './catScenes.js'
 import { LEVELS, markOf, weekDaysOf, weekOf } from './plan.js'
@@ -45,7 +46,8 @@ function DayEndView({ day, topic, total, knownCount, tests, done, isDone, isOpen
         <h3>{weekOf(day)}주차</h3>
         <div className="home-week">
           {weekDaysOf(day).map((item) => (
-            <button
+            <Card
+              component="button"
               key={item}
               type="button"
               className="home-day"
@@ -57,7 +59,7 @@ function DayEndView({ day, topic, total, knownCount, tests, done, isDone, isOpen
             >
               <b>{item}</b>
               {isDone(item) ? <Check aria-hidden="true" /> : <small>{markOf(item) && `${markOf(item)} 시험`}</small>}
-            </button>
+            </Card>
           ))}
         </div>
       </section>
@@ -70,9 +72,9 @@ function DayEndView({ day, topic, total, knownCount, tests, done, isDone, isOpen
           <div><dt>틀린 단어</dt><dd>{wrongCount}개</dd></div>
         </dl>
         <div className="chips">
-          {dueCount > 0 && <Button className="h-11 px-4 text-base" onClick={onDueReview}>복습 {dueCount}개</Button>}
-          {wrongCount > 0 && <Button className="h-11 px-4 text-base" onClick={onReview}>오답 {wrongCount}개</Button>}
-          {nextDay && <Button variant="outline" className="chip" onClick={onNextDay}>DAY {nextDay} 시작</Button>}
+          {dueCount > 0 && <Button onClick={onDueReview}>복습 {dueCount}개</Button>}
+          {wrongCount > 0 && <Button onClick={onReview}>오답 {wrongCount}개</Button>}
+          {nextDay && <Button variant="outlined" className="chip" onClick={onNextDay}>DAY {nextDay} 시작</Button>}
         </div>
       </section>
     </div>

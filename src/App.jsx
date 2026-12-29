@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
 import AddWordDialog from './AddWordDialog.jsx'
 import AddWordForm from './AddWordForm.jsx'
 import CatStage from './CatStage.jsx'
@@ -9,6 +9,7 @@ import FocusCard from './FocusCard.jsx'
 import HomeView, { HomeHeader } from './HomeView.jsx'
 import MenuButton from './MenuButton.jsx'
 import PhoneHeader from './PhoneHeader.jsx'
+import QuizView from './QuizView.jsx'
 import ReviewView from './ReviewView.jsx'
 import StudyHeader from './StudyHeader.jsx'
 import StudyOptions from './StudyOptions.jsx'
@@ -57,6 +58,7 @@ function App() {
   const [isAutoPlay, setIsAutoPlay] = useState(false) // 카드를 열자마자 읽어 줄지
   const [isSheetOpen, setIsSheetOpen] = useState(false) // 휴대폰에서 DAY 고르는 창이 열렸는지
   const [firstTest, setFirstTest] = useState(null) // 시험 화면에서 바로 시작할 시험
+  const [quizDay, setQuizDay] = useState(1) // 카드 퀴즈로 풀 DAY
   const [query, setQuery] = useState('')
   const [order, setOrder] = useState([]) // 섞은 순서. 비어 있으면 원래 순서
   const [isReversed, setIsReversed] = useState(false)
@@ -151,6 +153,11 @@ function App() {
   function openDay(day, nextView = '외우기') {
     if (day !== shelf) chooseShelf(day)
     changeView(nextView)
+  }
+
+  function startQuiz(day) {
+    setQuizDay(day)
+    changeView('카드 퀴즈')
   }
 
   // 오늘 하루를 끝냈지만 더 하고 싶을 때: 마무리 화면을 걷고 다음 DAY 로 간다
@@ -284,7 +291,7 @@ function App() {
   }
 
   const reviewButton = wrongWords.length > 0 && (
-    <Button variant="outline" className="chip" onClick={() => changeView('시험', practices[0])}>틀린 단어 {wrongWords.length}개 먼저 복습</Button>
+    <Button variant="outlined" className="chip" onClick={() => changeView('시험', practices[0])}>틀린 단어 {wrongWords.length}개 먼저 복습</Button>
   )
 
   // 머리말에 들어갈 블록들. 넓은 화면과 휴대폰에서 놓는 자리만 다르다
@@ -350,7 +357,7 @@ function App() {
   )
 
   return (
-    <main className={view === '홈' ? 'study-home' : undefined} data-list={isList} data-phone={isPhone} data-card={(view === '외우기' && !isList) || view === '복습'}>
+    <main className={view === '홈' ? 'study-home' : undefined} data-list={isList} data-phone={isPhone} data-card={(view === '외우기' && !isList) || ['복습', '카드 퀴즈'].includes(view)}>
       {view === '홈' ? (
         <HomeHeader isPhone={isPhone} menu={menu} allKnown={knownCount} allWords={words.length} onChangeView={changeView} about={ABOUT} />
       ) : isPhone ? (
@@ -399,6 +406,7 @@ function App() {
             onStudy={openDay}
             onChangeView={changeView}
             onListen={listenToday}
+            onQuiz={startQuiz}
             isTestTime={isTestTime}
             dueCount={dueWords.length}
             nextReviews={nextReviews}
@@ -429,6 +437,15 @@ function App() {
           onAnswer={answerWord}
           onHome={() => changeView('홈')}
           onStudy={() => openDay(today)}
+        />
+      )}
+
+      {view === '카드 퀴즈' && (
+        <QuizView
+          title={`DAY ${quizDay} 카드 퀴즈`}
+          words={words.filter((item) => item.day === quizDay)}
+          onAnswer={answerWord}
+          onHome={() => changeView('홈')}
         />
       )}
 
@@ -485,7 +502,7 @@ function App() {
           {!search && shelf !== MY_SHELF && (
             <div className="nudge">
               <p>{shelfName} 단어를 다 봤다면 시험을 볼 차례예요.</p>
-              <Button className="h-11 px-4 text-base" onClick={() => changeView('시험')}>{shelfName} 시험 보러 가기</Button>
+              <Button onClick={() => changeView('시험')}>{shelfName} 시험 보러 가기</Button>
             </div>
           )}
         </>
@@ -505,6 +522,7 @@ function App() {
           onNextDay={() => startNextDay(studyDay + 1)}
           onDayEnd={endedDay === studyDay ? () => changeView('홈') : undefined}
           onReview={() => changeView('오답노트')}
+          onQuiz={() => startQuiz(studyDay)}
         />
       )}
 

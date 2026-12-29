@@ -1,3 +1,4 @@
+import Card from '@mui/material/Card'
 import SimilarWords from './SimilarWords.jsx'
 import { splitExample } from './questions.js'
 
@@ -9,7 +10,7 @@ function BigCard({ item, count, isOpen, isReversed, isPlaying, onFlip, ...rest }
   const english = <span lang="en" translate="no">{item.word}</span>
 
   return (
-    <article className="focus-card" data-open={isOpen} {...rest}>
+    <Card component="article" className="focus-card" data-open={isOpen} {...rest}>
       <button type="button" className="focus-flip" aria-expanded={isOpen} disabled={isPlaying} onClick={onFlip}>
         <span className="focus-count">{count}{item.part && `, ${item.part}`}</span>
         <strong className="focus-word" data-long={isReversed || item.word.length > 11}>
@@ -32,7 +33,7 @@ function BigCard({ item, count, isOpen, isReversed, isPlaying, onFlip, ...rest }
         </div>
         <span className="focus-film" aria-hidden="true">{isPlaying ? '뜻을 떠올려 보세요' : '눌러서 확인하기'}</span>
       </div>
-    </article>
+    </Card>
   )
 }
 

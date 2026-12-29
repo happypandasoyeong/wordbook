@@ -1,16 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Mic, Square, Volume2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
-import { AudioLines } from 'lucide-react'
+import { AudioLines, Mic, Square, Volume2 } from 'lucide-react'
+import Button from '@mui/material/Button'
+import Checkbox from '@mui/material/Checkbox'
+import FormControlLabel from '@mui/material/FormControlLabel'
+import TextField from '@mui/material/TextField'
 import { listMics, loadMicId, saveMicId } from './mic.js'
+import Popup from './Popup.jsx'
 import RecordingPlayer from './RecordingPlayer.jsx'
 import SelfGrade from './SelfGrade.jsx'
 import { canGrade, canSpeak, gradeSpeech, speak, startRecording, stopSpeaking } from './speech.js'
@@ -116,7 +111,7 @@ function PracticePanel({ item, onSave }) {
           {['단어', '예문'].map((name) => (
             <Button
               key={name}
-              variant="outline"
+              variant="outlined"
               className="chip"
               aria-pressed={name === target}
               disabled={isBusy}
@@ -136,16 +131,16 @@ function PracticePanel({ item, onSave }) {
 
       <div className="chips">
         {canSpeak && (
-          <Button variant="outline" className="chip" disabled={isBusy} onClick={() => speak(text)}>
+          <Button variant="outlined" className="chip" disabled={isBusy} onClick={() => speak(text)}>
             <Volume2 aria-hidden="true" /> 먼저 듣기
           </Button>
         )}
         {step === '녹음' ? (
-          <Button className="h-11 px-4 text-base" onClick={handleStop}>
+          <Button onClick={handleStop}>
             <Square aria-hidden="true" /> 녹음 끝내기
           </Button>
         ) : (
-          <Button className="h-11 px-4 text-base" disabled={isBusy} onClick={handleRecord}>
+          <Button disabled={isBusy} onClick={handleRecord}>
             <Mic aria-hidden="true" /> {result ? '다시 녹음하기' : '녹음 시작'}
           </Button>
         )}
@@ -182,32 +177,33 @@ function PracticePanel({ item, onSave }) {
 
       <div className="grid gap-1 border-t pt-4 text-sm leading-relaxed">
         {mics.length > 1 && (
-          <label className="mb-2 grid gap-2 text-base">
-            마이크
-            <select
-              name="mic"
-              className="h-11 w-full min-w-0 rounded-sm border border-input bg-background px-3 text-foreground"
-              value={mics.some((mic) => mic.id === micId) ? micId : ''}
-              disabled={isBusy}
-              onChange={(event) => {
-                setMicId(event.target.value)
-                saveMicId(event.target.value)
-                setProblem('')
-              }}
-            >
-              <option value="">자동으로 고르기</option>
-              {mics.map((mic) => (
-                <option key={mic.id} value={mic.id}>{mic.name}</option>
-              ))}
-            </select>
-          </label>
+          <TextField
+            select
+            name="mic"
+            label="마이크"
+            className="mic-select"
+            value={mics.some((mic) => mic.id === micId) ? micId : ''}
+            disabled={isBusy}
+            slotProps={{ select: { native: true }, inputLabel: { shrink: true } }}
+            onChange={(event) => {
+              setMicId(event.target.value)
+              saveMicId(event.target.value)
+              setProblem('')
+            }}
+          >
+            <option value="">자동으로 고르기</option>
+            {mics.map((mic) => (
+              <option key={mic.id} value={mic.id}>{mic.name}</option>
+            ))}
+          </TextField>
         )}
         {canGrade ? (
           <>
-            <label className="flex min-h-11 items-center gap-2 text-base">
-              <input type="checkbox" className="size-5 accent-primary" checked={isGrading} disabled={isBusy} onChange={(event) => setIsGrading(event.target.checked)} />
-              자동 채점 쓰기
-            </label>
+            <FormControlLabel
+              label="자동 채점 쓰기"
+              disabled={isBusy}
+              control={<Checkbox checked={isGrading} onChange={(event) => setIsGrading(event.target.checked)} />}
+            />
             <p>자동 채점을 켜면 목소리가 브라우저 회사(크롬은 구글, 엣지는 마이크로소프트)의 서버로 보내질 수 있어요. 끄면 녹음만 해요.</p>
           </>
         ) : (
@@ -221,21 +217,18 @@ function PracticePanel({ item, onSave }) {
 
 // 블록(컴포넌트): 발음 연습 버튼과 창
 function PracticeDialog({ item, onSave }) {
+  const [isOpen, setIsOpen] = useState(false) // 스위치(useState): 창이 열렸는지
+  const close = () => setIsOpen(false)
+
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline" className="chip" aria-label={`${item.word} 발음 연습`}>
-          <Mic aria-hidden="true" /> <span>발음 연습</span>
-        </Button>
-      </DialogTrigger>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain p-6 sm:max-w-lg">
-        <DialogHeader>
-          <DialogTitle className="text-2xl font-bold">발음 연습</DialogTitle>
-          <DialogDescription className="text-base">먼저 듣고, 따라 말하며 녹음해 보세요.</DialogDescription>
-        </DialogHeader>
+    <>
+      <Button variant="outlined" className="chip" aria-label={`${item.word} 발음 연습`} onClick={() => setIsOpen(true)}>
+        <Mic aria-hidden="true" /> <span>발음 연습</span>
+      </Button>
+      <Popup isOpen={isOpen} onClose={close} title="발음 연습" description="먼저 듣고, 따라 말하며 녹음해 보세요.">
         <PracticePanel item={item} onSave={onSave} />
-      </DialogContent>
-    </Dialog>
+      </Popup>
+    </>
   )
 }
 

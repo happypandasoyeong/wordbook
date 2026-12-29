@@ -8,5 +8,5 @@ export const MENUS = [
   { name: '오답노트', Icon: BookX },
 ]
 
-// '오늘'과 '복습' 화면은 홈에서 이어지는 화면이라 홈이 켜진 것으로 보여 준다
-export const isNow = (name, view) => name === (['오늘', '복습'].includes(view) ? '홈' : view)
+// '오늘', '복습', '카드 퀴즈' 화면은 홈에서 이어지는 화면이라 홈이 켜진 것으로 보여 준다
+export const isNow = (name, view) => name === (['오늘', '복습', '카드 퀴즈'].includes(view) ? '홈' : view)

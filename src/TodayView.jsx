@@ -1,5 +1,5 @@
 import { Headphones } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
 import { Danbi } from './Danbi.jsx'
 import { sceneForToday } from './catScenes.js'
 import { canSpeak } from './speech.js'
@@ -24,7 +24,7 @@ function TodayView({ day, topic, total, knownCount, nextTest, isFinished, onStud
           <Button className="today-main" onClick={() => onStudy(day)}>{isFinished ? '다시 보기' : knownCount > 0 ? '이어서 외우기' : '시작하기'}</Button>
         )}
         {canSpeak && (
-          <Button variant="outline" className="chip" onClick={onListen}>
+          <Button variant="outlined" className="chip" onClick={onListen}>
             <Headphones aria-hidden="true" /> 듣고 외우기
           </Button>
         )}

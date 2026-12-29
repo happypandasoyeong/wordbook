@@ -1,4 +1,4 @@
-import { Input } from '@/components/ui/input'
+import TextField from '@mui/material/TextField'
 
 // 블록(컴포넌트): 머리말에 들어가는 도구들. 검색과 단어 추가는 목록(isList)으로 볼 때만 나온다
 // 스티커(props): picker DAY 고르기, options 외우는 방법, addForm 단어 추가 칸
@@ -6,13 +6,12 @@ import { Input } from '@/components/ui/input'
 function StudyTools({ query, onQuery, picker, options, addForm, isList, isPhone }) {
   const search = (
     <div className="tools">
-      <Input
+      <TextField
         type="search"
         name="search"
         autoComplete="off"
-        aria-label="단어 검색"
         placeholder="영어나 뜻으로 검색…"
-        className="h-11 bg-background text-foreground md:text-base"
+        slotProps={{ htmlInput: { 'aria-label': '단어 검색' } }}
         value={query}
         onChange={(event) => onQuery(event.target.value)}
       />

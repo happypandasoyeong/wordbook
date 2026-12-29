@@ -8,6 +8,13 @@
     <meta name="description" content="하루 25개씩 예문으로 외우고, 매일, 매주, 단계마다 시험을 보는 지텔프 영어 단어장" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#08685c" />
+    <!-- 화면이 그려지기 전에 밤 색을 먼저 입혀, 하얗게 번쩍이지 않게 한다. gtelp-mode 는 낮/밤 스위치가 쓰는 저장 상자 -->
+    <script>
+      try {
+        const mode = localStorage.getItem('gtelp-mode') || 'system'
+        if (mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+      } catch {}
+    </script>
     <title>지텔프 단어장</title>
   </head>
   <body>

@@ -1,5 +1,9 @@
+import Button from '@mui/material/Button'
+import Drawer from '@mui/material/Drawer'
+import IconButton from '@mui/material/IconButton'
+import LinearProgress from '@mui/material/LinearProgress'
 import { ChevronDown } from 'lucide-react'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import CloseButton from './CloseButton.jsx'
 import { Danbi } from './Danbi.jsx'
 
 // 블록(컴포넌트): 휴대폰 화면의 얇은 머리말. 가운데 단추를 누르면 아래에서 DAY 고르는 창이 열린다
@@ -20,27 +24,21 @@ function PhoneHeader({ view, title, total, knownCount, onEncourage, isSheetOpen,
     <header className="intro phone-header">
       <h1 className="sr-only">지텔프 단어장</h1>
       <div className="phone-row">
-        <button type="button" className="encourage-button" aria-label="지피의 응원 보기" onClick={onEncourage}>
+        <IconButton className="encourage-button" aria-label="지피의 응원 보기" onClick={onEncourage}>
           <Danbi pose="read" />
-        </button>
-        <Dialog open={isSheetOpen} onOpenChange={onSheet}>
-          <DialogTrigger className="day-button">
-            <span>{title}</span> <ChevronDown aria-hidden="true" />
-          </DialogTrigger>
-          <DialogContent className="day-sheet top-auto bottom-0 left-0 max-h-[88dvh] w-full max-w-none translate-x-0 translate-y-0 gap-4 overflow-y-auto overscroll-contain rounded-t-2xl rounded-b-none p-5 sm:max-w-none">
-            <DialogHeader className="text-left">
-              <DialogTitle className="text-xl font-bold">DAY 고르기</DialogTitle>
-              <DialogDescription className="sr-only">공부할 DAY와 외우는 방법을 고르세요.</DialogDescription>
-            </DialogHeader>
-            {sheet}
-          </DialogContent>
-        </Dialog>
+        </IconButton>
+        <Button variant="text" color="inherit" className="day-button" aria-expanded={isSheetOpen} onClick={() => onSheet(true)}>
+          <span>{title}</span> <ChevronDown aria-hidden="true" />
+        </Button>
+        <Drawer anchor="bottom" open={isSheetOpen} onClose={() => onSheet(false)} slotProps={{ paper: { className: 'day-sheet', 'aria-labelledby': 'sheet-title' } }}>
+          <h2 id="sheet-title">DAY 고르기</h2>
+          <CloseButton onClick={() => onSheet(false)} />
+          {sheet}
+        </Drawer>
         <p className="phone-count" aria-label={`외운 단어 ${total}개 중 ${knownCount}개`}>{knownCount} / {total}</p>
         {menu}
       </div>
-      <div className="track" aria-hidden="true">
-        <div className="fill" style={{ transform: `scaleX(${total ? knownCount / total : 0})` }} />
-      </div>
+      <LinearProgress aria-hidden="true" value={total ? (knownCount / total) * 100 : 0} />
       {children}
     </header>
   )

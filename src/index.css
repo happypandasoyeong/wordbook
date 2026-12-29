@@ -1,10 +1,6 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
-
-/* 색 모음: 색을 바꾸고 싶으면 여기만 고치면 됩니다. */
+/* 낮의 색 모음: 색을 바꾸고 싶으면 여기만 고치면 됩니다. 밤의 색은 바로 아래 .dark 에 있어요. */
 :root {
   color-scheme: light;
   --desk: #f6faf7;
@@ -12,11 +8,27 @@
   --line: #d8e7df;
   --ink: #113d38;
   --mint: #d2f4e7;
-  --forest: #08685c;
+  --forest: #08685c; /* 단추와 강조 */
+  --forest-deep: #05564b; /* 단추에 마우스를 올렸을 때 */
+  --on-forest: #fff; /* 초록 단추 위의 글씨 */
   --film: #c1e5d8;
   --film-line: #acd6c8;
   --meaning: var(--forest);
   --highlighter: #ffd476;
+  --on-highlighter: #113d38; /* 노란 바탕 위의 글씨 */
+  --marker: #ffd476; /* 외운 단어 뒤의 형광펜 */
+  --track: #dcebe4; /* 진행 막대의 빈 부분 */
+  --mint-line: #aadece;
+  --mint-hover: #b2ebd5;
+  --blue: #ddebfa;
+  --on-blue: #355f99;
+  --gold: #fff0c9;
+  --on-gold: #90631a;
+  --pink: #fde4e1;
+  --on-pink: #a5473c;
+  --right: #d5f6df;
+  --right-line: #418458;
+  --wrong-soft: #ffe2db;
   --wrong: #9a3b2c; /* 틀림과 오류 안내에만 쓰는 색 */
 
   /* 고양이 색 */
@@ -25,59 +37,53 @@
   --fur-light: #a3b1ba;
   --iris: #c9cf86;
 
-  /* shadcn/ui 부품이 쓰는 색 이름. 위의 색을 그대로 이어 준다. */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --card: var(--paper);
-  --card-foreground: var(--ink);
-  --popover: var(--paper);
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary: var(--desk);
-  --secondary-foreground: var(--ink);
-  --muted: #eff2f4;
-  --muted-foreground: #486963;
-  --accent: var(--desk);
-  --accent-foreground: var(--ink);
-  --destructive: var(--wrong);
-  --border: var(--line);
-  --input: #6b7a86;
-  --ring: var(--ink);
-  --radius: 0.25rem;
+  --muted-foreground: #486963; /* 설명 글씨 */
+  --input: #6b7a86; /* 입력 칸과 단추의 테두리 */
+}
+
+/* 밤의 색 모음 */
+.dark {
+  color-scheme: dark;
+  --desk: #0d1a18;
+  --paper: #152522;
+  --line: #2b4540;
+  --ink: #e5f2ed;
+  --mint: #1c4239;
+  --forest: #7fdcc4;
+  --forest-deep: #a2ead7;
+  --on-forest: #06302a;
+  --film: #28544a;
+  --film-line: #316458;
+  --highlighter: #f0c668;
+  --marker: #6d5518;
+  --track: #2b4540;
+  --mint-line: #2f6356;
+  --mint-hover: #245347;
+  --blue: #1f3550;
+  --on-blue: #a9cbf5;
+  --gold: #44371a;
+  --on-gold: #f3d185;
+  --pink: #4a2b29;
+  --on-pink: #f7b7ae;
+  --right: #1d4a33;
+  --right-line: #6fc492;
+  --wrong: #ffab9a;
+  --wrong-soft: #55291f;
+  --muted-foreground: #a3beb7;
+  --input: #7b958e;
 }
 
 /* 위의 색과 글꼴을 Tailwind 이름(bg-primary, text-foreground 등)으로 쓸 수 있게 한다 */
 @theme inline {
   --font-sans: 'Pretendard Variable', 'Malgun Gothic', sans-serif;
-  --font-heading: var(--font-sans);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --color-foreground: var(--ink);
+  --color-destructive: var(--wrong);
+  --color-border: var(--line);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
 }
 
@@ -90,8 +96,8 @@ body {
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--forest);
+  color: var(--on-forest);
 }
 
 /* 제목과 영어는 책 같은 글씨체로 */
@@ -105,23 +111,96 @@ button {
   touch-action: manipulation; /* 휴대폰에서 두 번 눌러도 화면이 커지지 않게 */
 }
 
-/* 머리말: 짙은 남색 바탕에 밝은 글씨 */
+/* 머리말: 홈과 같은 종이색 바탕 */
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
   align-items: end;
   gap: 14px 24px;
-  padding: 10px 40px;
-  background: var(--ink);
-  color: var(--paper);
+  padding: 14px 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.intro h1 {
+:is(.home-header, .intro) h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  font: 850 25px/1.2 'Pretendard Variable', sans-serif;
+  letter-spacing: -0.05em;
+}
+
+:is(.home-header, .intro) h1 svg {
+  width: 39px;
+  height: 39px;
+  padding: 6px;
+  border-radius: 13px;
+  background: var(--forest);
+  color: var(--on-forest);
+  stroke-width: 2.3;
+  transform: rotate(-10deg);
+}
+
+/* 위쪽 메뉴 */
+:is(.home-header nav, .views) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:is(.home-header nav, .views) .MuiButton-root {
+  gap: 8px;
+  padding: 10px 17px;
+  border-radius: 14px;
+  color: var(--muted-foreground);
+  font-size: 17px;
+}
+
+:is(.home-header nav, .views) .MuiButton-root:hover {
+  background: var(--desk);
+}
+
+:is(.home-header nav, .views) .MuiButton-root:is([aria-current], [aria-pressed='true']) {
+  background: var(--mint);
+  color: var(--forest);
+  font-weight: 800;
+}
+
+/* 낮/밤 스위치 */
+.mode-switch {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.mode-switch > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.mode-switch :not(.Mui-checked) > .MuiSwitch-thumb {
+  border: 1px solid var(--input);
+  box-shadow: none;
+}
+
+.mode-switch .Mui-checked + .MuiSwitch-track {
+  opacity: 0.6;
+}
+
+/* 넓은 화면의 머리말에서는 그림만 보인다. 화면 읽어 주는 프로그램은 글씨를 읽는다 */
+header .mode-switch > span:not(.MuiSwitch-root) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
 }
 
 /* 머리말 첫 줄: 제목, 메뉴, 외운 개수를 한 줄에 */
@@ -144,7 +223,7 @@ button {
 .title-row .progress {
   display: grid;
   gap: 4px;
-  width: 300px;
+  width: 280px;
   margin-left: auto;
 }
 
@@ -153,40 +232,10 @@ button {
   padding-bottom: 16px;
 }
 
-/* 머리말 안의 단추: 어두운 바탕에 맞춘다 */
-:is(.intro, .day-sheet) .chip {
-  border-color: #8595a1;
-  background: transparent;
-  color: var(--paper);
-}
-
-:is(.intro, .day-sheet) .chip:hover {
-  background: #33424e;
-}
-
-:is(.intro, .day-sheet) .chip[aria-pressed='true'] {
-  border-color: var(--paper);
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.intro [data-slot='button']:not(.chip) {
-  background: var(--highlighter);
-  color: var(--ink);
-}
-
-:is(.intro, .day-sheet) :is([data-slot='button'], [data-slot='input'], .day, .encourage-button, .day-button):focus-visible {
-  outline: 3px solid var(--highlighter);
-  outline-offset: 3px;
-}
-
 /* 고양이 그림: 회색 털, 안경, 황토색 소품 */
 .encourage-button {
   flex: none;
   padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
 }
 
 .cat {
@@ -542,12 +591,6 @@ button {
   transform-origin: left;
 }
 
-/* 머리말의 막대는 어두운 바탕 위에 얇게 */
-.intro .track {
-  border-color: #8595a1;
-  background: transparent;
-}
-
 .tools {
   display: flex;
   gap: 12px;
@@ -581,7 +624,7 @@ button {
 .week p {
   grid-column: 1 / -1;
   margin: 0;
-  color: #c9d2d8;
+  color: var(--muted-foreground);
   font-size: 15px;
 }
 
@@ -591,10 +634,10 @@ button {
   justify-items: center;
   height: 56px;
   padding: 0;
-  border: 1px solid #8595a1;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
   font: inherit;
   font-size: 17px;
   line-height: 1.25;
@@ -612,20 +655,21 @@ button {
 }
 
 .day:disabled {
-  border-color: #43525e;
-  color: #97a5af;
+  background: var(--desk);
+  color: var(--muted-foreground);
   cursor: not-allowed;
 }
 
 .day[data-done='true'] {
-  border-color: var(--highlighter);
-  color: var(--highlighter);
+  border-color: var(--mint-line);
+  background: var(--mint);
+  color: var(--forest);
 }
 
 .day[aria-pressed='true'] {
-  border-color: var(--paper);
-  background: var(--paper);
-  color: var(--ink);
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--on-forest);
 }
 
 /* 다음에 할 일을 알려 주는 줄 */
@@ -707,8 +751,9 @@ button {
   position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 20px;
   background: var(--paper);
+  color: inherit;
   animation: focus-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -740,7 +785,7 @@ button {
   position: absolute;
   z-index: 2;
   inset: 0;
-  border-radius: 8px;
+  border-radius: 20px;
   content: '';
 }
 
@@ -856,17 +901,19 @@ button {
 }
 
 .answers .chip[aria-pressed='true'] {
-  border: 2px solid var(--ink);
-  background: var(--desk);
+  border: 2px solid var(--forest);
+  background: var(--mint);
   color: var(--ink);
 }
 
 .answers .chip[data-answer='know'][aria-pressed='true'] {
+  border-color: var(--on-highlighter);
   background: var(--highlighter);
+  color: var(--on-highlighter);
 }
 
 .answers .chip[aria-pressed='true'] small {
-  color: var(--ink);
+  color: inherit;
 }
 
 .review-open {
@@ -933,6 +980,7 @@ button {
   background: var(--paper);
   color: var(--ink);
   font-size: 16px;
+  font-weight: 600;
 }
 
 .chip:hover {
@@ -940,17 +988,17 @@ button {
 }
 
 .chip[aria-pressed='true'] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
+  border-color: var(--forest);
+  background: var(--mint);
+  color: var(--forest);
+  font-weight: 750;
 }
 
 /* 지금 선택된 칸이 잘 보이게 테두리를 두른다 */
-[data-slot='button']:focus-visible,
-[data-slot='input']:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--ink);
+button:focus-visible,
+:is(.MuiRadio-root, .MuiCheckbox-root, .MuiSwitch-root):has(:focus-visible) {
+  border-radius: 12px;
+  outline: 3px solid var(--forest);
   outline-offset: 2px;
 }
 
@@ -964,16 +1012,21 @@ select:focus-visible {
 .pages {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  margin: 0;
-  padding: 0;
+  align-items: start;
+  gap: 14px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px;
   list-style: none;
 }
 
 /* 단어 한 칸: 위는 단어 줄, 열면 아래에 예문이 나온다 */
 .word-card {
   --split: 50%; /* 문제와 답을 나누는 자리 */
+  border: 1px solid var(--line);
+  border-radius: 18px;
   background: var(--paper);
-  box-shadow: inset 0 -1px var(--line); /* 공책 줄 */
+  color: inherit;
   scroll-margin: 150px 0;
 }
 
@@ -1129,7 +1182,7 @@ select:focus-visible {
   position: absolute;
   inset: 38% -10px 2%;
   z-index: -1;
-  background: var(--highlighter);
+  background: var(--marker);
   content: '';
   transform: scaleX(0);
   transform-origin: left;
@@ -1144,7 +1197,6 @@ select:focus-visible {
 .film {
   position: absolute;
   inset: 0 0 0 var(--split);
-  border-bottom: 1px solid var(--film-line);
   background: var(--film);
   forced-color-adjust: none;
   pointer-events: none;
@@ -1192,8 +1244,9 @@ select:focus-visible {
 }
 
 .known-button[aria-pressed='true'] {
+  border-color: var(--on-highlighter);
   background: var(--highlighter);
-  color: var(--ink);
+  color: var(--on-highlighter);
 }
 
 /* 발음 연습 창 */
@@ -1221,8 +1274,10 @@ select:focus-visible {
   display: grid;
   gap: 40px;
   max-width: 920px;
-  margin: 0 auto;
-  padding: 48px 40px 72px;
+  margin: 28px auto;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 40px 40px 56px;
   background: var(--paper);
   font-size: 18px;
   line-height: 1.6;
@@ -1296,14 +1351,12 @@ section.sheet {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--input);
-  border-radius: 4px;
+  border-radius: 12px;
   cursor: pointer;
 }
 
-.choice input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--ink);
+.choice .MuiRadio-root {
+  margin: -4px -6px -4px -10px;
 }
 
 .choice:hover {
@@ -1311,8 +1364,8 @@ section.sheet {
 }
 
 .choice:has(input:checked) {
-  border-color: var(--ink);
-  background: var(--desk);
+  border-color: var(--forest);
+  background: var(--mint);
 }
 
 .choice:has(input:disabled) {
@@ -1320,13 +1373,13 @@ section.sheet {
 }
 
 .choices .choice[data-right='true'] {
-  border: 2px solid var(--meaning);
-  background: var(--highlighter);
+  border: 2px solid var(--right-line);
+  background: var(--right);
 }
 
 .choices .choice[data-wrong='true'] {
   border: 2px solid var(--wrong);
-  background: var(--paper);
+  background: var(--wrong-soft);
   text-decoration: line-through;
 }
 
@@ -1459,10 +1512,6 @@ section.sheet {
     display: none;
   }
 
-  .intro h1 {
-    font-size: clamp(28px, 9vw, 36px);
-  }
-
   .title-row {
     gap: 12px;
   }
@@ -1531,8 +1580,24 @@ section.sheet {
     padding: 4px 20px 20px;
   }
 
+  .result {
+    display: grid;
+  }
+
+  .result .cat-inline {
+    width: 170px;
+    margin: 0 auto;
+  }
+
+  .pages {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
   .sheet {
-    padding: 32px 20px 56px;
+    margin: 12px;
+    border-radius: 20px;
+    padding: 24px 18px 32px;
   }
 
   .empty {
@@ -1770,18 +1835,18 @@ section.sheet {
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: 12px;
   background: none;
   color: inherit;
   cursor: pointer;
 }
 
 .menu-button:hover {
-  background: #33424e;
+  background: var(--desk);
 }
 
 .menu-button:focus-visible {
-  outline: 3px solid var(--highlighter);
+  outline: 3px solid var(--forest);
   outline-offset: -2px;
 }
 
@@ -1793,6 +1858,39 @@ section.sheet {
 .phone-row .menu-button {
   margin-right: -8px;
   margin-left: auto;
+}
+
+.menu-drawer {
+  width: min(300px, 84vw);
+}
+
+:is(.menu-drawer, .day-sheet) h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.menu-drawer h2 {
+  padding: 20px 20px 14px;
+}
+
+.menu-drawer .mode-switch {
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 20px;
+  border-block: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.menu-drawer .mode-switch > span:first-of-type {
+  margin-right: auto;
+}
+
+.menu-drawer .mode-switch svg {
+  color: var(--meaning);
 }
 
 .menu-drawer nav button {
@@ -1934,6 +2032,7 @@ section.sheet {
 }
 
 .todo li[data-done='true'] .todo-check {
+  color: var(--on-highlighter);
   border-color: var(--highlighter);
   background: var(--highlighter);
 }
@@ -1958,8 +2057,8 @@ section.sheet {
   height: 68px;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 4px;
-  background: transparent;
+  border-radius: 13px;
+  background: var(--paper);
   color: var(--ink);
   font: inherit;
   line-height: 1.3;
@@ -2005,8 +2104,8 @@ section.sheet {
 
 /* 마지막 단어 다음은 시험 */
 .focus-moves .test-button {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--forest);
+  color: var(--on-forest);
 }
 
 /* ---- 휴대폰: 앱처럼 한 화면에 맞춘다 (useIsPhone 이 true 일 때) ---- */
@@ -2016,6 +2115,7 @@ section.sheet {
   flex-direction: column;
   min-height: 100dvh;
   padding-bottom: var(--tab-height);
+  overflow-x: clip; /* 카드가 옆에서 들어올 때 화면이 넓어지지 않게 */
 }
 
 /* 카드로 볼 때는 스크롤 없이 딱 한 화면. 아주 낮은 화면에서만 스크롤이 생긴다 */
@@ -2047,6 +2147,7 @@ section.sheet {
   display: flex;
   flex: 1;
   align-items: center;
+  justify-content: flex-start;
   gap: 4px;
   min-width: 0;
   min-height: 44px;
@@ -2080,10 +2181,6 @@ section.sheet {
   font-variant-numeric: tabular-nums;
 }
 
-.phone-header .track {
-  height: 6px;
-}
-
 /* 아주 좁은 휴대폰에서는 DAY 이름이 먼저. 외운 정도는 아래 막대로 보인다 */
 @media (max-width: 350px) {
   .phone-count {
@@ -2093,9 +2190,11 @@ section.sheet {
 
 /* 아래에서 열리는 DAY 고르는 창 */
 .day-sheet {
-  padding-bottom: calc(20px + env(safe-area-inset-bottom));
-  background: var(--ink);
-  color: var(--paper);
+  display: grid;
+  gap: 16px;
+  max-height: 88dvh;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
 }
 
 .day-sheet .days {
@@ -2148,7 +2247,7 @@ section.sheet {
 }
 
 .tab-bar button[aria-pressed='true'] {
-  color: var(--ink);
+  color: var(--forest);
   font-weight: 700;
 }
 
@@ -2262,9 +2361,226 @@ section.sheet {
   height: 56px;
 }
 
-/* 팝업 창은 효과 없이 바로 뜬다. 움직임은 필름, 형광펜, 막대 세 가지만 쓴다 */
-[data-slot^='dialog'] {
-  animation: none;
+/* 가운데에 뜨는 창 */
+.popup {
+  display: grid;
+  gap: 18px;
+  width: min(480px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+
+.popup-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 32px;
+}
+
+.popup-top :is(h2, p) {
+  margin: 0;
+}
+
+.popup-top h2 {
+  margin-bottom: 5px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.popup-top p {
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.popup-form {
+  display: grid;
+  gap: 16px;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+}
+
+.mic-select {
+  margin-block: 8px 10px;
+}
+
+/* 카드 퀴즈 */
+.quiz-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.quiz-top h2 {
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quiz-top .MuiLinearProgress-root {
+  grid-column: 1 / -1;
+  height: 12px;
+}
+
+.quiz-count {
+  color: var(--muted-foreground);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-close {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+
+.quiz-card {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+.quiz-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quiz-answers .MuiButton-root {
+  height: 64px;
+  font-size: 19px;
+}
+
+/* 몰라요: 카드가 좌우로 살짝 흔들린다 */
+.quiz-card[data-effect='again'] {
+  animation: quiz-shake 0.3s ease-in-out;
+}
+
+@keyframes quiz-shake {
+  20%,
+  60% {
+    transform: translateX(-9px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(9px);
+  }
+}
+
+/* 알아요: 카드 아래쪽에서 별이 튀어 오른다 */
+.quiz-stars {
+  position: absolute;
+  inset: auto 50% 30%;
+  pointer-events: none;
+}
+
+.quiz-stars svg {
+  position: absolute;
+  translate: -50% -50%;
+  fill: var(--highlighter);
+  color: #b57a12;
+  animation: quiz-star 0.3s cubic-bezier(0.2, 0.8, 0.4, 1) both;
+}
+
+@keyframes quiz-star {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  30%,
+  85% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.7;
+    transform: translate(var(--x), var(--y)) rotate(var(--turn));
+  }
+}
+
+/* 퀴즈가 끝난 화면 */
+.quiz-end h2 .quiz-score {
+  color: var(--forest);
+  font-size: 72px;
+  font-weight: 850;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.quiz-end h2 small {
+  color: var(--muted-foreground);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.quiz-end .today-cat {
+  width: min(150px, 40vw);
+}
+
+.quiz-again {
+  width: 100%;
+  padding: 16px 18px 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  text-align: left;
+}
+
+.quiz-again h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.quiz-again ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-again li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.quiz-again b {
+  font-size: 19px;
+}
+
+[data-phone='true'] .focus.quiz {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-phone='true'] .focus > .quiz-card {
+  grid-row: 2;
+}
+
+/* 다시 볼 단어가 많으면 아래로 길어질 수 있게 한다 */
+[data-phone='true']:has(.quiz-end) {
+  height: auto;
 }
 
 /* 움직임 줄이기를 켠 사람에게는 효과를 끈다 */
@@ -2285,7 +2601,9 @@ section.sheet {
   .big-wave,
   .big-nod,
   .marker::before,
-  [data-slot] {
+  .quiz-card,
+  .quiz-stars svg,
+  [class*='Mui'] {
     transition: none;
     animation: none;
   }

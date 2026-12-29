@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
 import { ANSWERS, getToday, whenText } from './review.js'
 
 // 블록(컴포넌트): 몰라요, 헷갈려요, 알아요 단추. 아래의 작은 글씨는 언제 다시 나오는지 알려 준다
@@ -8,7 +8,7 @@ function AnswerButtons({ word, record, chosen, onAnswer }) {
   return (
     <div className="answers" role="group" aria-label={`${word}, 얼마나 아나요?`}>
       {ANSWERS.map(({ id, name }) => (
-        <Button key={id} variant="outline" className="chip" data-answer={id} aria-pressed={chosen === id} onClick={() => onAnswer(id)}>
+        <Button key={id} variant="outlined" className="chip" data-answer={id} aria-pressed={chosen === id} onClick={() => onAnswer(id)}>
           <b>{name}</b> <small>{whenText(record, id, today)}</small>
         </Button>
       ))}

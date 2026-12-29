@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Volume2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
 import AnswerButtons from './AnswerButtons.jsx'
 import BigCard from './BigCard.jsx'
 import { Danbi } from './Danbi.jsx'
@@ -32,7 +32,7 @@ function ReviewView({ words, reviews, onAnswer, onHome, onStudy }) {
         <p className="today-count">{total > 0 ? `${total}개를 다시 봤어요. 잊을 때쯤 또 알려 줄게요.` : '단어를 외우면 내일부터 복습이 나와요.'}</p>
         <div className="today-actions">
           <Button className="today-main" onClick={onStudy}>오늘 단어 외우기</Button>
-          <Button variant="outline" className="chip" onClick={onHome}>홈으로</Button>
+          <Button variant="outlined" className="chip" onClick={onHome}>홈으로</Button>
         </div>
       </div>
     )
@@ -43,7 +43,7 @@ function ReviewView({ words, reviews, onAnswer, onHome, onStudy }) {
       <div className="focus-bar review-title">
         <h2>오늘의 복습</h2>
         {canSpeak && (
-          <Button variant="outline" className="chip" aria-label={`${item.word} 발음 듣기`} onClick={() => speak(item.word)}>
+          <Button variant="outlined" className="chip" aria-label={`${item.word} 발음 듣기`} onClick={() => speak(item.word)}>
             <Volume2 aria-hidden="true" /> 듣기
           </Button>
         )}

@@ -1,15 +1,7 @@
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+import Button from '@mui/material/Button'
+import TextField from '@mui/material/TextField'
+import Popup from './Popup.jsx'
 import { findProblem } from './newWord.js'
 
 // 블록(컴포넌트): 예문까지 적는 단어 추가 창
@@ -17,11 +9,11 @@ import { findProblem } from './newWord.js'
 function AddWordDialog({ words, onAdd }) {
   // 스위치(useState): 창이 열렸는지, 그리고 안내할 문제가 있는지
   const [isOpen, setIsOpen] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(null)
 
   function handleOpenChange(nextOpen) {
     setIsOpen(nextOpen)
-    setError('')
+    setError(null)
   }
 
   function handleSubmit(event) {
@@ -34,7 +26,7 @@ function AddWordDialog({ words, onAdd }) {
 
     const problem = findProblem(words, word, meaning)
     if (problem) {
-      setError(problem.text)
+      setError(problem)
       event.currentTarget.elements[problem.field].focus() // 고쳐야 할 칸으로 옮겨 준다
       return
     }
@@ -43,40 +35,28 @@ function AddWordDialog({ words, onAdd }) {
     handleOpenChange(false)
   }
 
+  const enOnly = { lang: 'en', autoCapitalize: 'none', spellCheck: false }
+  const errorId = error ? 'word-error' : undefined
+
   return (
-    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
-      <DialogTrigger asChild>
-        <Button type="button" variant="outline" className="chip">예문도 적기</Button>
-      </DialogTrigger>
-      <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain p-6">
-        <DialogHeader>
-          <DialogTitle className="text-2xl font-bold">단어 추가</DialogTitle>
-          <DialogDescription className="text-base">
-            추가한 단어는 ‘내 단어’에 놓이고, 이 브라우저에 저장돼요.
-          </DialogDescription>
-        </DialogHeader>
-        <form className="grid gap-4" onSubmit={handleSubmit}>
-          <div className="grid gap-2">
-            <Label htmlFor="new-word" className="text-base">영어</Label>
-            <Input id="new-word" name="word" lang="en" autoComplete="off" autoCapitalize="none" spellCheck={false} aria-describedby={error ? 'word-error' : undefined} className="h-11 md:text-base" />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="new-meaning" className="text-base">뜻</Label>
-            <Input id="new-meaning" name="meaning" autoComplete="off" className="h-11 md:text-base" />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="new-example" className="text-base">예문 (안 적어도 돼요)</Label>
-            <Input id="new-example" name="example" lang="en" autoComplete="off" spellCheck={false} className="h-11 md:text-base" />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="new-translation" className="text-base">예문 해석 (안 적어도 돼요)</Label>
-            <Input id="new-translation" name="translation" autoComplete="off" className="h-11 md:text-base" />
-          </div>
-          {error && <p id="word-error" role="alert" className="text-base text-destructive">{error}</p>}
-          <Button type="submit" className="h-11 text-base">추가</Button>
+    <>
+      <Button variant="outlined" className="chip" onClick={() => handleOpenChange(true)}>예문도 적기</Button>
+      <Popup
+        isOpen={isOpen}
+        onClose={() => handleOpenChange(false)}
+        title="단어 추가"
+        description="추가한 단어는 ‘내 단어’에 놓이고, 이 브라우저에 저장돼요."
+      >
+        <form className="popup-form" onSubmit={handleSubmit}>
+          <TextField id="new-word" name="word" label="영어" autoComplete="off" autoFocus error={error?.field === 'word'} slotProps={{ htmlInput: { ...enOnly, 'aria-describedby': errorId } }} />
+          <TextField id="new-meaning" name="meaning" label="뜻" autoComplete="off" error={error?.field === 'meaning'} slotProps={{ htmlInput: { 'aria-describedby': errorId } }} />
+          <TextField id="new-example" name="example" label="예문 (안 적어도 돼요)" autoComplete="off" slotProps={{ htmlInput: enOnly }} />
+          <TextField id="new-translation" name="translation" label="예문 해석 (안 적어도 돼요)" autoComplete="off" />
+          {error && <p id="word-error" role="alert" className="text-destructive">{error.text}</p>}
+          <Button type="submit">추가</Button>
         </form>
-      </DialogContent>
-    </Dialog>
+      </Popup>
+    </>
   )
 }
 

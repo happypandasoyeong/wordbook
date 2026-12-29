@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Headphones, Pause, Trash2, Volume2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
 import AnswerButtons from './AnswerButtons.jsx'
 import BigCard from './BigCard.jsx'
 import PracticeDialog from './PracticeDialog.jsx'
@@ -74,7 +74,7 @@ function FocusCard({ title, words, place, onMove, known, isReversed, newWord, le
 
       {canSpeak && (
         <div className="focus-bar focus-listen">
-          <Button className="h-12 px-5 text-base" onClick={toggleListening}>
+          <Button onClick={toggleListening}>
             {isPlaying ? <Pause aria-hidden="true" /> : <Headphones aria-hidden="true" />} {isPlaying ? '듣기 멈추기' : '듣고 외우기'}
           </Button>
           <p data-idle={!isPlaying}>{line ? `${line.label} 읽는 중` : '영어 3번, 뜻, 비슷한 말을 읽고 다음 단어로 넘어가요.'}</p>
@@ -103,13 +103,13 @@ function FocusCard({ title, words, place, onMove, known, isReversed, newWord, le
       <AnswerButtons word={item.word} record={reviews[item.word]} chosen={reviews[item.word]?.answer} onAnswer={answer} />
 
       <div className="focus-moves">
-        <Button variant="outline" className="chip" disabled={isFirst} onClick={() => onMove(place - 1)}>
+        <Button variant="outlined" className="chip" disabled={isFirst} onClick={() => onMove(place - 1)}>
           <ChevronLeft aria-hidden="true" /> 이전
         </Button>
         {isLast && onTest ? (
           <Button className="chip test-button" onClick={onTest}>시험 보기</Button>
         ) : (
-          <Button variant="outline" className="chip" disabled={isLast} onClick={() => onMove(place + 1)}>
+          <Button variant="outlined" className="chip" disabled={isLast} onClick={() => onMove(place + 1)}>
             다음 <ChevronRight aria-hidden="true" />
           </Button>
         )}
@@ -119,12 +119,12 @@ function FocusCard({ title, words, place, onMove, known, isReversed, newWord, le
       {!isPlaying && (
         <div className="chips focus-more">
           {canSpeak && (
-            <Button variant="outline" className="chip" aria-label={`${item.word} 발음 듣기`} onClick={() => speak(item.word)}>
+            <Button variant="outlined" className="chip" aria-label={`${item.word} 발음 듣기`} onClick={() => speak(item.word)}>
               <Volume2 aria-hidden="true" /> <span>한 번 듣기</span>
             </Button>
           )}
           <PracticeDialog item={item} onSave={onSaveRecording} />
-          <Button variant="outline" className="chip" aria-label={`${item.word} 지우기`} onClick={() => onDelete(item.word)}>
+          <Button variant="outlined" className="chip" aria-label={`${item.word} 지우기`} onClick={() => onDelete(item.word)}>
             <Trash2 aria-hidden="true" /> <span>지우기</span>
           </Button>
         </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CircleCheck } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
+import Radio from '@mui/material/Radio'
 import { Danbi } from './Danbi.jsx'
 import SimilarWords from './SimilarWords.jsx'
 import { sceneForTest } from './catScenes.js'
@@ -31,7 +32,7 @@ function Question({ number, question, answer, isGraded, onAnswer }) {
       <div className="choices">
         {choices.map((choice) => (
           <label key={choice} className="choice" data-right={isGraded && choice === question.answer} data-wrong={isGraded && choice === answer && !isRight}>
-            <input type="radio" name={`question-${number}`} value={choice} checked={answer === choice} disabled={isGraded} onChange={() => onAnswer(choice)} />
+            <Radio size="small" name={`question-${number}`} value={choice} checked={answer === choice} disabled={isGraded} onChange={() => onAnswer(choice)} />
             <span lang={isEnglish ? 'en' : undefined} translate="no">{choice}</span>
           </label>
         ))}
@@ -54,8 +55,8 @@ function Question({ number, question, answer, isGraded, onAnswer }) {
 // 블록(컴포넌트): 시험 화면
 // 스티커(props): day 지금 공부하는 날, dayTests 그날 봐야 하는 시험, practices 연습 시험, firstTest 고르지 않고 바로 시작할 시험
 //               allWords 보기로 쓸 전체 단어, tests 지난 시험 기록, done 끝낸 시험과 점수
-//               onFinish 결과를 App 에 알리는 함수, nextDay 다음에 열린 날(없으면 null), onNextDay, onDayEnd 하루 마무리 화면으로 가는 함수(이미 끝냈던 날이면 없음), onReview
-function TestView({ day, dayTests, practices, firstTest, allWords, tests, done, onFinish, nextDay, onNextDay, onDayEnd, onReview }) {
+//               onFinish 결과를 App 에 알리는 함수, nextDay 다음에 열린 날(없으면 null), onNextDay, onDayEnd 하루 마무리 화면으로 가는 함수(이미 끝냈던 날이면 없음), onReview, onQuiz 카드 퀴즈로 가는 함수
+function TestView({ day, dayTests, practices, firstTest, allWords, tests, done, onFinish, nextDay, onNextDay, onDayEnd, onReview, onQuiz }) {
   const ask = (exam) => makeQuestions(exam.words, allWords, exam.count)
 
   // 스위치(useState)
@@ -104,6 +105,11 @@ function TestView({ day, dayTests, practices, firstTest, allWords, tests, done, 
           <ExamList exams={dayTests} done={done} onStart={start} />
         </section>
         <section>
+          <h2>카드 퀴즈</h2>
+          <p>카드를 뒤집어 뜻을 보고 ‘알아요’, ‘몰라요’를 골라요. 점수에는 들어가지 않아요.</p>
+          <Button variant="outlined" className="chip" onClick={onQuiz}>카드 퀴즈 시작</Button>
+        </section>
+        <section>
           <h2>연습 시험</h2>
           {practices.length === 0 ? <p>아직 연습할 단어가 없어요.</p> : <ExamList exams={practices} done={done} onStart={start} />}
         </section>
@@ -142,12 +148,12 @@ function TestView({ day, dayTests, practices, firstTest, allWords, tests, done, 
               <p className="stamp"><CircleCheck aria-hidden="true" /> DAY {day} 완료!{!nextDay && ' 다음 DAY는 준비 중이에요.'}</p>
             )}
             <div className="chips">
-              {isDayTest && leftTest && <Button type="button" className="h-11 px-4 text-base" onClick={() => start(leftTest)}>{leftTest.name} 시작</Button>}
-              {isDayTest && !leftTest && onDayEnd && <Button type="button" className="h-11 px-4 text-base" onClick={onDayEnd}>오늘 공부 마무리</Button>}
-              {isDayTest && !leftTest && nextDay && <Button type="button" variant={onDayEnd ? 'outline' : 'default'} className="h-11 px-4 text-base" onClick={onNextDay}>DAY {nextDay} 시작</Button>}
-              <Button type="button" variant="outline" className="chip" onClick={() => start(test)}>다시 풀기</Button>
-              <Button type="button" variant="outline" className="chip" onClick={() => setTest(null)}>다른 시험</Button>
-              <Button type="button" variant="outline" className="chip" onClick={onReview}>오답노트 보기</Button>
+              {isDayTest && leftTest && <Button type="button" onClick={() => start(leftTest)}>{leftTest.name} 시작</Button>}
+              {isDayTest && !leftTest && onDayEnd && <Button type="button" onClick={onDayEnd}>오늘 공부 마무리</Button>}
+              {isDayTest && !leftTest && nextDay && <Button type="button" variant={onDayEnd ? 'outlined' : 'contained'} onClick={onNextDay}>DAY {nextDay} 시작</Button>}
+              <Button type="button" variant="outlined" className="chip" onClick={() => start(test)}>다시 풀기</Button>
+              <Button type="button" variant="outlined" className="chip" onClick={() => setTest(null)}>다른 시험</Button>
+              <Button type="button" variant="outlined" className="chip" onClick={onReview}>오답노트 보기</Button>
             </div>
           </div>
         </div>
@@ -173,7 +179,7 @@ function TestView({ day, dayTests, practices, firstTest, allWords, tests, done, 
       {!isGraded && (
         <div className="grid justify-items-start gap-3">
           {notice && <p role="alert" className="text-destructive">{notice}</p>}
-          <Button type="submit" className="h-12 px-6 text-lg">채점하기</Button>
+          <Button type="submit">채점하기</Button>
         </div>
       )}
     </form>
@@ -195,7 +201,7 @@ function ExamList({ exams, done, onStart }) {
                 {best && `, 끝냄. 최고 ${best.right} / ${best.total}`}
               </p>
             </div>
-            <Button variant={best ? 'outline' : 'default'} className="h-11 px-4 text-base" aria-label={`${exam.name} ${best ? '다시 보기' : '시작'}`} onClick={() => onStart(exam)}>
+            <Button variant={best ? 'outlined' : 'contained'} aria-label={`${exam.name} ${best ? '다시 보기' : '시작'}`} onClick={() => onStart(exam)}>
               {best ? '다시 보기' : '시작'}
             </Button>
           </li>

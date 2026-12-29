@@ -13,7 +13,7 @@ main.study-home {
 .home-width { width: min(1080px, 92%); margin-inline: auto; }
 
 .home-header {
-  background: white;
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 
@@ -35,39 +35,9 @@ main.study-home {
   justify-content: space-between;
 }
 
-.home-header h1 {
-  font: 850 25px/1.2 'Pretendard Variable', sans-serif;
-  letter-spacing: -.05em;
-  gap: 10px;
-}
 
-.home-header h1 svg {
-  width: 39px;
-  height: 39px;
-  padding: 6px;
-  border-radius: 13px;
-  background: var(--forest);
-  color: white;
-  stroke-width: 2.3;
-  transform: rotate(-10deg);
-}
-
-.home-header nav { gap: 8px; margin-inline: auto; }
-.home-header nav button {
-  gap: 8px;
-  font-size: 17px;
-  font-weight: 650;
-  color: var(--muted-foreground);
-  padding: 10px 17px;
-  border-radius: 14px;
-}
-.home-header nav svg, .home-count svg { width: 20px; height: 20px; }
-.home-header button:hover { background: var(--desk); }
-.home-header nav button[aria-current] {
-  color: var(--forest);
-  background: var(--mint);
-  font-weight: 800;
-}
+.home-header nav { margin-inline: auto; }
+.home-count svg { width: 20px; height: 20px; }
 
 .home-count {
   gap: 5px;
@@ -95,8 +65,8 @@ main.study-home {
 }
 
 .home-lesson, .day-end-top {
-  background: radial-gradient(circle, #3c9b7526 1.2px, transparent 1.5px) right top / 20px 20px, var(--mint);
-  border: 1px solid #aadece;
+  background: radial-gradient(circle, color-mix(in srgb, var(--forest) 16%, transparent) 1.2px, transparent 1.5px) right top / 20px 20px, var(--mint);
+  border: 1px solid var(--mint-line);
   border-radius: 28px;
 }
 
@@ -119,7 +89,7 @@ main.study-home {
   border-radius: 100px;
   font-weight: 850;
   letter-spacing: .025em;
-  color: var(--ink);
+  color: var(--on-highlighter);
 }
 .home-copy h2 {
   margin-block: 1.3cqh 2cqh;
@@ -138,20 +108,7 @@ main.study-home {
   font-weight: 600;
 }
 .home-progress b { font-weight: 850; color: var(--forest); }
-.home-progress progress {
-  grid-column: 1 / -1;
-  border: 0;
-  appearance: none;
-  height: 9px;
-  width: 100%;
-  overflow: hidden;
-  border-radius: 12px;
-  background: white;
-  accent-color: var(--forest);
-}
-.home-progress progress::-webkit-progress-bar { background: white; }
-.home-progress progress::-webkit-progress-value { background: var(--forest); }
-.home-progress progress::-moz-progress-bar { background: var(--forest); }
+.home-progress .MuiLinearProgress-root { grid-column: 1 / -1; height: 9px; background: var(--paper); }
 
 .home-copy button {
   margin-top: clamp(12px, 3cqh, 26px);
@@ -161,12 +118,12 @@ main.study-home {
   justify-content: center;
   background: var(--forest);
   border-radius: 16px;
-  color: white;
+  color: var(--on-forest);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: inherit;
 }
-.home-copy button:hover { background: #05564b; }
+.home-copy button:hover { background: var(--forest-deep); }
 .home-section-title { justify-content: space-between; min-height: 32px; }
 .home-section-title h2 { font-size: 22px; font-weight: 800; letter-spacing: -.04em; }
 .home-review {
@@ -178,17 +135,17 @@ main.study-home {
   color: var(--forest);
   background: var(--mint);
 }
-.home-review:hover { background: #b2ebd5; }
+.home-review:hover { background: var(--mint-hover); }
 
 .home-shortcuts, .home-schedule {
   display: grid;
   gap: 16px;
   margin-top: clamp(6px, 1.3cqh, 14px);
 }
-.home-shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-shortcuts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .home-schedule { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .home-shortcuts button, .home-schedule button {
-  background: white;
+  background: var(--paper);
   border: 1px solid var(--line);
   box-shadow: 0 3px 0 #05463806;
   border-radius: 18px;
@@ -211,9 +168,10 @@ main.study-home {
 }
 .home-shortcuts [data-color] svg { width: 54%; height: 54%; }
 .home-shortcuts [data-color='mint'] { background: var(--mint); color: var(--forest); }
-.home-shortcuts [data-color='blue'] { background: #ddebfa; color: #355f99; }
-.home-shortcuts [data-color='gold'] { background: #fff0c9; color: #90631a; }
-.home-shortcuts button > svg { width: 20px; color: #63837c; }
+.home-shortcuts [data-color='blue'] { background: var(--blue); color: var(--on-blue); }
+.home-shortcuts [data-color='gold'] { background: var(--gold); color: var(--on-gold); }
+.home-shortcuts [data-color='pink'] { background: var(--pink); color: var(--on-pink); }
+.home-shortcuts button > svg { width: 20px; color: var(--muted-foreground); }
 .home-shortcuts b { font-weight: 780; font-size: 19px; }
 .home-shortcuts small, .home-section-title span {
   display: block;
@@ -229,8 +187,8 @@ main.study-home {
 .home-schedule b { font-size: 15px; font-weight: 800; letter-spacing: .015em; }
 .home-schedule span { grid-column: 1 / -1; font-size: 17px; font-weight: 650; }
 .home-schedule svg { width: 18px; height: 18px; }
-.home-schedule button:disabled { cursor: default; color: #627e77; background: #eff5f1; }
-.home-schedule button:disabled svg { color: #839d96; }
+.home-schedule button:disabled { cursor: default; color: var(--muted-foreground); background: var(--desk); }
+.home-schedule button:disabled svg { color: var(--muted-foreground); }
 .home-schedule button[aria-current] {
   background: var(--mint);
   color: var(--forest);
@@ -239,16 +197,16 @@ main.study-home {
 }
 .home-schedule [aria-current] svg { fill: currentColor; }
 .home-shortcuts button:hover, .home-schedule button:enabled:hover {
-  border-color: #089d83;
+  border-color: var(--forest);
   box-shadow: 0 4px 12px #08685c16;
 }
 .study-home .tab-bar button[aria-pressed='true'] { color: var(--forest); }
 
 @media (max-width: 960px) {
   .home-count span, .home-count svg { display: none; }
-  .home-header nav button { padding: 8px; gap: 5px; }
-  .home-header h1 { font-size: 21px; gap: 8px; }
-  .home-header h1 svg { width: 33px; height: 33px; border-radius: 11px; }
+  :is(.home-header nav, .views) .MuiButton-root { padding: 8px; gap: 5px; }
+  :is(.home-header, .intro) h1 { font-size: 21px; gap: 8px; }
+  :is(.home-header, .intro) h1 svg { width: 33px; height: 33px; border-radius: 11px; }
   .home-lesson { padding-inline: 4%; }
   .home-shortcuts, .home-schedule { gap: 9px; }
   .home-shortcuts button { padding-inline: 12px; gap: 9px; }
@@ -378,7 +336,7 @@ main.study-home {
   .home-progress, .home-copy button { grid-column: 1 / -1; width: 100%; }
   .home-copy button { font-size: 16px; padding: 0 4px; margin-top: 6px; height: 40px; }
   .home-progress { gap: 2px; font-size: 13px; }
-  .home-progress progress { height: 6px; }
+  .home-progress .MuiLinearProgress-root { height: 6px; }
   .home-section-title h2 { font-size: 16px; }
   .home-shortcuts b { font-size: clamp(13px, 2vw, 16px); }
   .home-shortcuts button { flex-direction: column; }
@@ -413,8 +371,8 @@ main.study-home {
 .day-end-top h2 { font-size: clamp(21px, 5cqw, 36px); line-height: 1.3; font-weight: 800; }
 .day-end h3 { margin-bottom: 1cqh; font-size: 20px; font-weight: 750; }
 .day-end .todo li { min-height: clamp(34px, 5.4cqh, 54px); }
-.day-end .home-day { height: clamp(46px, 8cqh, 68px); border-radius: 13px; background: white; }
-.day-end .home-day[data-done='true'] { background: var(--mint); border-color: #aadece; }
+.day-end .home-day { height: clamp(46px, 8cqh, 68px); border-radius: 13px; background: var(--paper); }
+.day-end .home-day[data-done='true'] { background: var(--mint); border-color: var(--mint-line); }
 .day-end .home-day[data-today='true'] { border-color: var(--forest); }
 .home-records dt { color: var(--muted-foreground); }
 .home-records dd { font-size: 22px; font-weight: 750; }

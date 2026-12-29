@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Lock, Check } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
 import { LEVELS, levelOf, markOf, weeksOf } from './plan.js'
 
 // 블록(컴포넌트): 단계와 DAY 를 고르는 달력
@@ -49,13 +49,13 @@ function DayPicker({ shelf, onShelf, myShelf, myCount, hasWords, isOpen, isDone 
         {LEVELS.map((item) => {
           const isReady = item.days.some(hasWords)
           return (
-            <Button key={item.name} variant="outline" className="chip" disabled={!isReady} aria-pressed={item === level} onClick={() => setLevel(item)}>
+            <Button key={item.name} variant="outlined" className="chip" disabled={!isReady} aria-pressed={item === level} onClick={() => setLevel(item)}>
               {item.name}{isReady ? '' : ' (준비 중)'}
             </Button>
           )
         })}
         {myCount > 0 && (
-          <Button variant="outline" className="chip" aria-pressed={shelf === myShelf} onClick={() => onShelf(myShelf)}>
+          <Button variant="outlined" className="chip" aria-pressed={shelf === myShelf} onClick={() => onShelf(myShelf)}>
             {myShelf} {myCount}
           </Button>
         )}

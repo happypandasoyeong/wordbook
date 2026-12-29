@@ -1,5 +1,5 @@
 import { Trash2 } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Button from '@mui/material/Button'
 import RecordingPlayer from './RecordingPlayer.jsx'
 import SelfGrade from './SelfGrade.jsx'
 import SimilarWords from './SimilarWords.jsx'
@@ -26,7 +26,7 @@ function WrongNote({ item, count, note, onForget }) {
         )}
         <SimilarWords item={item} />
       </div>
-      <Button variant="outline" className="chip" aria-label={`${item.word} 오답노트에서 빼기`} onClick={onForget}>이제 알아요</Button>
+      <Button variant="outlined" className="chip" aria-label={`${item.word} 오답노트에서 빼기`} onClick={onForget}>이제 알아요</Button>
     </li>
   )
 }
@@ -47,7 +47,7 @@ function WrongNoteView({ words, wrong, notes, recordings, onForgetWrong, onRetes
         ) : (
           <>
             <p>많이 틀린 것부터 보여 줘요. 다시 풀어서 맞히면 여기에서 저절로 빠져요.</p>
-            <Button className="h-11 px-4 text-base" onClick={onRetest}>틀린 문제 다시 풀기</Button>
+            <Button onClick={onRetest}>틀린 문제 다시 풀기</Button>
             <ul className="records">
               {wrongWords.map((item) => (
                 <WrongNote key={item.word} item={item} count={wrong[item.word]} note={notes[item.word]} onForget={() => onForgetWrong(item.word)} />
@@ -74,7 +74,7 @@ function WrongNoteView({ words, wrong, notes, recordings, onForgetWrong, onRetes
                   <RecordingPlayer blob={recording.blob} label={recording.text} />
                   <SelfGrade value={recording.selfGrade} onChange={(selfGrade) => onSaveRecording({ ...recording, selfGrade })} />
                 </div>
-                <Button variant="outline" className="chip" aria-label={`${recording.text} 녹음 삭제`} onClick={() => onDeleteRecording(recording)}>
+                <Button variant="outlined" className="chip" aria-label={`${recording.text} 녹음 삭제`} onClick={() => onDeleteRecording(recording)}>
                   <Trash2 aria-hidden="true" /> 삭제
                 </Button>
               </li>
