@@ -44,33 +44,33 @@
 /* 밤의 색 모음 */
 .dark {
   color-scheme: dark;
-  --desk: #0d1a18;
-  --paper: #152522;
-  --line: #2b4540;
-  --ink: #e5f2ed;
-  --mint: #1c4239;
-  --forest: #7fdcc4;
-  --forest-deep: #a2ead7;
+  --desk: #20332f;
+  --paper: #2b423d;
+  --line: #466259;
+  --ink: #eff8f5;
+  --mint: #2f594e;
+  --forest: #92e8d1;
+  --forest-deep: #b4f2e2;
   --on-forest: #06302a;
-  --film: #28544a;
-  --film-line: #316458;
+  --film: #3a6a5e;
+  --film-line: #4a8072;
   --highlighter: #f0c668;
-  --marker: #6d5518;
-  --track: #2b4540;
-  --mint-line: #2f6356;
-  --mint-hover: #245347;
-  --blue: #1f3550;
-  --on-blue: #a9cbf5;
-  --gold: #44371a;
-  --on-gold: #f3d185;
-  --pink: #4a2b29;
-  --on-pink: #f7b7ae;
-  --right: #1d4a33;
-  --right-line: #6fc492;
-  --wrong: #ffab9a;
-  --wrong-soft: #55291f;
-  --muted-foreground: #a3beb7;
-  --input: #7b958e;
+  --marker: #7a6224;
+  --track: #466259;
+  --mint-line: #4a8272;
+  --mint-hover: #396a5d;
+  --blue: #324d6d;
+  --on-blue: #c0daf9;
+  --gold: #5b4b28;
+  --on-gold: #f8dc9c;
+  --pink: #64403d;
+  --on-pink: #fdcac3;
+  --right: #2c6147;
+  --right-line: #86d5a7;
+  --wrong: #ffb9ab;
+  --wrong-soft: #6b3c32;
+  --muted-foreground: #c0d6d0;
+  --input: #93ada6;
 }
 
 /* 위의 색과 글꼴을 Tailwind 이름(bg-primary, text-foreground 등)으로 쓸 수 있게 한다 */
