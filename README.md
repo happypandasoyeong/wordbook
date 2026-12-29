@@ -1,16 +1,63 @@
-# React + Vite
+# 지텔프 단어장
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+하루 25개씩, 예문과 비슷한 말로 외우는 지텔프(G-TELP) 영어 단어장이에요.
+카드로 외우고, 퀴즈와 시험으로 확인하고, 잊을 때쯤 다시 복습해요.
 
-Currently, two official plugins are available:
+![홈 화면. 오늘 공부할 DAY 1과 캐릭터 지피, 빠른 학습 메뉴가 보인다](docs/home.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+지금은 DAY 1~7, 단어 175개가 들어 있어요. 12주(60일) 계획으로 만들고 있고, 나머지는 채우는 중이에요.
 
-## React Compiler
+## 할 수 있는 것
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **카드로 외우기**: 카드를 누르면 뜻, 예문, 비슷한 말이 나와요. "알아요, 헷갈려요, 몰라요"로 답해요.
+- **듣고 외우기**: 영어 3번, 뜻, 비슷한 말을 차례로 읽어 주고 다음 단어로 넘어가요.
+- **카드 퀴즈**: 한 판에 10개씩 가볍게 풀어요. 끝나면 다시 볼 단어를 모아서 보여 줘요.
+- **시험**: DAY마다 10문제, 5일마다 주간 시험 20문제를 풀어요. 비슷한 단어나 표현을 네 개 중에서 골라요.
+- **오늘의 복습**: 맞힌 단어는 1일, 3일, 7일, 14일 간격으로 다시 나와요. 모르는 단어는 더 일찍 나와요.
+- **오답노트**: 틀린 단어를 내가 고른 답과 정답까지 함께 볼 수 있어요.
+- **발음 연습**: 내 목소리를 녹음해서 듣고, 자동 채점도 받아요.
+- **내 단어 추가**: 외우고 싶은 단어를 직접 넣을 수 있어요.
 
-## Expanding the Oxlint configuration
+낮/밤 화면이 있고, 휴대폰 크기에도 맞춰져요. 기기에서 움직임 줄이기를 켜 두면 화면 효과도 줄어들어요.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+<img src="docs/quiz.png" alt="휴대폰 크기의 카드 퀴즈 화면. prominent 단어 카드 아래에 뜻 보기 단추가 있다" width="280">
+
+## 내 컴퓨터에서 켜기
+
+[Node.js](https://nodejs.org) 22.12 이상이 필요해요. 터미널에 한 줄씩 입력하세요.
+
+```bash
+git clone https://github.com/happypandasoyeong/wordbook.git
+cd wordbook
+npm install
+npm run dev
+```
+
+터미널에 나온 주소(보통 http://localhost:5173)를 브라우저로 열면 돼요. 끌 때는 터미널에서 `Ctrl + C`를 눌러요.
+
+## 단어 더하기
+
+단어는 모두 [`src/words.json`](src/words.json)에 있어요. 더하는 방법은 두 가지예요.
+
+1. **화면에서 추가하기**: `npm run dev`로 켠 화면에서 단어를 추가하면 `words.json`에도 저절로 저장돼요.
+2. **파일에 직접 적기**: 아래 모양으로 한 줄을 더해요.
+
+```json
+{"word":"admire","part":"동사","meaning":"존경하다, 높이 평가하다","similar":["respect","value"],"synonym":"respect","phrase":"look up to","phraseMeaning":"~을 우러러보다","example":"Many young artists admire him for his honesty.","translation":"많은 젊은 예술가들이 그의 정직함 때문에 그를 존경한다.","day":1,"topic":"사람과 마음"}
+```
+
+`word`와 `meaning`만 있어도 돼요. `day`가 없으면 "내 단어"에 들어가요.
+
+## 기록은 어디에 남나요
+
+외운 표시, 시험 점수, 녹음은 지금 쓰는 브라우저에만 저장돼요. 다른 기기로 옮겨지지 않고, 브라우저의 사이트 데이터를 지우면 함께 사라져요.
+
+발음 자동 채점을 켜면 목소리가 브라우저 회사(크롬은 구글, 엣지는 마이크로소프트)의 서버로 보내질 수 있어요. 끄면 녹음만 해요.
+
+## 만든 도구
+
+[React](https://react.dev), [Vite](https://vite.dev), [MUI](https://mui.com), [Tailwind CSS](https://tailwindcss.com), [Lucide](https://lucide.dev) 아이콘을 썼어요.
+
+## 알아 두세요
+
+지텔프 주관사와 관계없는 개인 연습용 단어장이에요. 단어와 예문은 공식 목록이나 기출이 아니에요.
